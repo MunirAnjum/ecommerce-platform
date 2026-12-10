@@ -1,6 +1,4 @@
 using ProductService.Domain.Entities;
-using System;
-using Xunit;
 
 namespace ProductService.UnitTests;
 

@@ -6,13 +6,7 @@ using NotificationService.Application.Interfaces;
 using NotificationService.Infrastructure.Configuration;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
-
 namespace NotificationService.Infrastructure.Messaging
 {
     public class OrderDeliveredConsumer : BackgroundService

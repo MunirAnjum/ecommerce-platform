@@ -3,12 +3,6 @@ using ProductService.Application.DTOs;
 using ProductService.Application.Interfaces;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
-using System;
-using System.IO;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace ProductService.API.Controllers;
 

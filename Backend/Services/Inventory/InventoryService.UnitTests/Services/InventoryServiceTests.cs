@@ -1,13 +1,7 @@
 ﻿using InventoryService.Application.DTOs;
 using InventoryService.Application.Interfaces;
-using InventoryService.Application.Services;
 using InventoryService.Domain.Entities;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace InventoryService.UnitTests.Services
 {

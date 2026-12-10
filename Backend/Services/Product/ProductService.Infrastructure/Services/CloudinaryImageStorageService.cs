@@ -5,10 +5,6 @@ using Microsoft.Extensions.Options;
 using ProductService.Application.DTOs;
 using ProductService.Application.Interfaces;
 using ProductService.Infrastructure.Configuration;
-using System;
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace ProductService.Infrastructure.Services;
 

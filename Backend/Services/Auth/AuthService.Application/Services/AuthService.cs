@@ -2,14 +2,6 @@
 using AuthService.Application.Interfaces;
 using AuthService.Domain.Entities;
 using Microsoft.Extensions.Configuration;
-using FluentValidation.Internal;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace AuthService.Application.Services
 {
     public class AuthService : IAuthService

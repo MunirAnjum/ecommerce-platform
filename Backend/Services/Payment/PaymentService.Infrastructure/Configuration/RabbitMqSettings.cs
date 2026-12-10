@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace PaymentService.Infrastructure.Configuration
+﻿namespace PaymentService.Infrastructure.Configuration
 {
     public class RabbitMqSettings
     {

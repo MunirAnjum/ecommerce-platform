@@ -3,7 +3,6 @@ using AuthService.Application.Interfaces;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Infrastructure;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 

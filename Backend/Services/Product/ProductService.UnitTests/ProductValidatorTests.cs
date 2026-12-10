@@ -1,7 +1,5 @@
 using ProductService.Application.DTOs;
 using ProductService.Application.Validators;
-using System;
-using Xunit;
 
 namespace ProductService.UnitTests;
 

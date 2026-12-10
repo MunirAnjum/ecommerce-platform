@@ -5,11 +5,6 @@ using PaymentService.Application.Interfaces;
 using PaymentService.Application.Outbox;
 using PaymentService.Domain.Entities;
 using PaymentService.Domain.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PaymentService.UnitTests.Services
 {

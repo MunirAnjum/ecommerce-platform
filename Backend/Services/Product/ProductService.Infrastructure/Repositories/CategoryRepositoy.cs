@@ -2,11 +2,6 @@
 using ProductService.Application.Interfaces;
 using ProductService.Domain.Entities;
 using ProductService.Infrastructure.Persistence;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ProductService.Infrastructure.Repositories;
 public class CategoryRepository : ICategoryRepository

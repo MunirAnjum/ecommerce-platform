@@ -1,10 +1,7 @@
 ﻿using Microsoft.Extensions.Options;
-using OrderService.Application.Events;
-using OrderService.Application.Interfaces;
 using OrderService.Infrastructure.Configuration;
 using RabbitMQ.Client;
 using System.Text;
-using System.Text.Json;
 
 namespace OrderService.Infrastructure.Messaging
 {

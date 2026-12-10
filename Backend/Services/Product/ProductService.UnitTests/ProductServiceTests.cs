@@ -2,10 +2,6 @@ using Moq;
 using ProductService.Application.DTOs;
 using ProductService.Application.Interfaces;
 using ProductService.Domain.Entities;
-using System;
-using System.Threading;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ProductService.UnitTests;
 

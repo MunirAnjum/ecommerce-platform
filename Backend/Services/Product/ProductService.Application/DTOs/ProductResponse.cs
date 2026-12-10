@@ -1,5 +1,3 @@
-using System;
-
 namespace ProductService.Application.DTOs;
 
 public class ProductResponse

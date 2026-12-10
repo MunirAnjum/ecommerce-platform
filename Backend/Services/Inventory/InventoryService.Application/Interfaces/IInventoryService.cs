@@ -1,10 +1,4 @@
 ﻿using InventoryService.Application.DTOs;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace InventoryService.Application.Interfaces;
 public interface IInventoryService
@@ -21,5 +15,5 @@ public interface IInventoryService
 
     Task<InventoryResponse> ReleaseStockAsync(Guid productId, ReserveStockRequest request);
 
-    Task<InventoryResponse> ConfirmReservationAsync(Guid propductId, ReserveStockRequest request);
+    Task<InventoryResponse> ConfirmReservationAsync(Guid productId, ReserveStockRequest request);
 }

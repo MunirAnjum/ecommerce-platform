@@ -77,4 +77,28 @@ public class ProductEntityTests
         Assert.Null(product.ImagePublicId);
         Assert.NotNull(product.UpdateAt);
     }
+
+    [Fact]
+    public void Product_Deactivate_ShouldSetIsActiveToFalse()
+    {
+        //Arrange
+        var product = new Product
+        (
+            "Halman",
+            "Discription",
+            1300m,
+            Guid.NewGuid()
+        );
+
+        //Act
+        product.Deactivate();
+
+        product.Update(
+            "Khalman Apricot",
+            "new discription",
+            1500m);
+        //Assert
+        Assert.False(product.IsActive);
+        Assert.NotNull(product.UpdateAt);
+    }
 }

@@ -14,7 +14,7 @@ builder.Services.AddDbContext<InventoryDbContext>(options =>
 
 builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
 
-builder.Services.AddScoped<IInventoryService, InventoryService.Application.Services.InvertoryService>();
+builder.Services.AddScoped<IInventoryService, InventoryService.Application.Services.InventoryService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

@@ -92,61 +92,50 @@ namespace NotificationService.Application.Services
 
         }
 
-        public async Task ProcessPaymentCompletedAsync(PaymentCompletedEvent paymentEvent)
+        private async Task ProcessNotificationAsync(
+            Guid userId,
+            Guid sourceId,
+            string recipient,
+            string subject,
+            string message,
+            NotificationType type)
         {
-            var existingNotification = await _notificationRepository.GetBySourceIdAsync(
-                paymentEvent.PaymentId,
-                NotificationType.PaymentCompleted);
+            var existingNotification =
+                await _notificationRepository.GetBySourceIdAsync(
+                    sourceId,
+                    type);
 
-            if(existingNotification is not null)
+            // Already successfully processed.
+            if (existingNotification is not null &&
+                existingNotification.IsSent)
             {
                 return;
             }
 
-            var notification = new Notification(
-                paymentEvent.UserId,
-                paymentEvent.Recipient,
-                "Payment Completed",
-                $"Your payment for order {paymentEvent.OrderId} " +
-                $"has been completed successfully. " +
-                $"Amount {paymentEvent.Amount}.",
-                NotificationType.PaymentCompleted);
+            Notification notification;
 
-            notification.SourceId = paymentEvent.PaymentId;
-
-            await _notificationRepository.AddAsync(notification);
-
-            await _emailSender.SendAsync(notification.Recipient, notification.Subject, notification.Message);
-
-            notification.MarkAsSent();
-
-            await _notificationRepository.UpdateAsync(notification);
-        }
-        
-        public async Task ProcessPaymentFailedAsync(PaymentFailedEvent paymentEvent)
-        {
-            var existingNotification = await _notificationRepository.GetBySourceIdAsync(
-                paymentEvent.PaymentId,
-                NotificationType.PaymentFailed);
-
-            if(existingNotification is not null)
+            if (existingNotification is not null)
             {
-                return;
+                // Previous attempt created the notification,
+                // but email sending failed.
+                notification = existingNotification;
+            }
+            else
+            {
+                // First attempt: create a new notification.
+                notification = new Notification(
+                    userId,
+                    recipient,
+                    subject,
+                    message,
+                    type);
+
+                notification.SourceId = sourceId;
+
+                await _notificationRepository.AddAsync(notification);
             }
 
-            var notification = new Notification(
-                paymentEvent.UserId,
-                paymentEvent.Recipient,
-                "Payment Failed",
-                $"Your payment for order {paymentEvent.OrderId} " +
-                $"could not be completed. " +
-                $"Amount {paymentEvent.Amount}",
-                NotificationType.PaymentFailed);
-
-            notification.SourceId = paymentEvent.PaymentId;
-
-            await _notificationRepository.AddAsync(notification);
-
+            // Send or retry the email.
             await _emailSender.SendAsync(
                 notification.Recipient,
                 notification.Subject,
@@ -156,94 +145,70 @@ namespace NotificationService.Application.Services
 
             await _notificationRepository.UpdateAsync(notification);
         }
-
-        public async Task ProcessOrderCreatedAsync(OrderCreatedEvent orderEvent)
+        public async Task ProcessPaymentCompletedAsync(
+            PaymentCompletedEvent paymentEvent)
         {
-            var existingNotification = await _notificationRepository.GetBySourceIdAsync(
-                orderEvent.OrderId,
-                NotificationType.OrderCreated);
+            await ProcessNotificationAsync(
+                paymentEvent.UserId,
+                paymentEvent.PaymentId,
+                paymentEvent.Recipient,
+                "Payment Completed",
+                $"Your payment for order {paymentEvent.OrderId} " +
+                $"has been completed successfully. " +
+                $"Amount: {paymentEvent.Amount}.",
+                NotificationType.PaymentCompleted);
+        }
 
-            if(existingNotification is not null )
-            {
-                return;
-            }
+        public async Task ProcessPaymentFailedAsync(
+            PaymentFailedEvent paymentEvent)
+        {
+            await ProcessNotificationAsync(
+                paymentEvent.UserId,
+                paymentEvent.PaymentId,
+                paymentEvent.Recipient,
+                "Payment Failed",
+                $"Your payment for order {paymentEvent.OrderId} " +
+                $"could not be completed. " +
+                $"Amount: {paymentEvent.Amount}.",
+                NotificationType.PaymentFailed);
+        }
 
-            var notification = new Notification(
+        public async Task ProcessOrderCreatedAsync(
+            OrderCreatedEvent orderEvent)
+        {
+            await ProcessNotificationAsync(
                 orderEvent.UserId,
+                orderEvent.OrderId,
                 orderEvent.Recipient,
                 "Order Created",
                 $"Your order {orderEvent.OrderId} " +
                 $"has been created successfully. " +
-                $"Total amount: {orderEvent.TotalAmount}",
+                $"Total amount: {orderEvent.TotalAmount}.",
                 NotificationType.OrderCreated);
-
-            notification.SourceId = orderEvent.OrderId;
-
-            await _notificationRepository.AddAsync(notification);
-
-            await _emailSender.SendAsync(notification.Recipient, notification.Subject, notification.Message);
-
-            notification.MarkAsSent();
-
-            await _notificationRepository.UpdateAsync(notification);
         }
 
-        public async Task ProcessOrderShippedAsync(OrderShippedEvent orderEvent)
+        public async Task ProcessOrderShippedAsync(
+            OrderShippedEvent orderEvent)
         {
-            var existingNotification = await _notificationRepository.GetBySourceIdAsync(
-                orderEvent.OrderId,
-                NotificationType.OrderShipped);
-
-            if(existingNotification is not null)
-            {
-                return;
-            }
-
-            var notification = new Notification(
+            await ProcessNotificationAsync(
                 orderEvent.UserId,
+                orderEvent.OrderId,
                 orderEvent.Recipient,
                 "Order Shipped",
                 $"Your order {orderEvent.OrderId} has been shipped.",
                 NotificationType.OrderShipped);
-
-            notification.SourceId = orderEvent.OrderId;
-
-            await _notificationRepository.AddAsync(notification);
-
-            await _emailSender.SendAsync(notification.Recipient, notification.Subject, notification.Message);
-
-            notification.MarkAsSent();
-
-            await _notificationRepository.UpdateAsync(notification);
         }
 
-        public async Task ProcessOrderDeliveredAsync(OrderDeliveredEvent orderEvent)
+        public async Task ProcessOrderDeliveredAsync(
+            OrderDeliveredEvent orderEvent)
         {
-            var existingNotification = await _notificationRepository.GetBySourceIdAsync(
-                orderEvent.OrderId,
-                NotificationType.OrderDelivered);
-
-            if(existingNotification is not null)
-            {
-                return;
-            }
-
-            var notification = new Notification(
+            await ProcessNotificationAsync(
                 orderEvent.UserId,
+                orderEvent.OrderId,
                 orderEvent.Recipient,
                 "Order Delivered",
-                $"Your order {orderEvent.OrderId} has been delivered. ",
+                $"Your order {orderEvent.OrderId} has been delivered.",
                 NotificationType.OrderDelivered);
-
-            notification.SourceId = orderEvent.OrderId;
-
-            await _notificationRepository.AddAsync(notification);
-
-            await _emailSender.SendAsync(notification.Recipient, notification.Subject, notification.Message);
-
-            notification.MarkAsSent();
-            
-            await _notificationRepository.UpdateAsync(notification);
         }
 
         private static NotificationResponse MapToResponse(Notification notification)

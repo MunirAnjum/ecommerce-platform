@@ -1,18 +1,13 @@
 ﻿using InventoryService.Application.DTOs;
 using InventoryService.Application.Interfaces;
 using InventoryService.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace InventoryService.Application.Services;
-public class InvertoryService : IInventoryService
+public class InventoryService : IInventoryService
 {
     private readonly IInventoryRepository _inventoryRepository;
 
-    public InvertoryService(IInventoryRepository inventoryRepository)
+    public InventoryService(IInventoryRepository inventoryRepository)
     {
         _inventoryRepository = inventoryRepository;
     }

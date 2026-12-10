@@ -8,20 +8,26 @@
   <Project Path="Services/Inventory/InventoryService.Application/InventoryService.Application.csproj" Id="bf3be757-f825-4370-9cc6-c97611ef4eda" />
   <Project Path="Services/Inventory/InventoryService.Domain/InventoryService.Domain.csproj" Id="a77cecf8-f90e-4925-878f-b060481137e9" />
   <Project Path="Services/Inventory/InventoryService.Infrastructure/InventoryService.Infrastructure.csproj" Id="bfc79165-5ed8-48d6-90ba-be37d3088c9f" />
+  <Project Path="Services/Inventory/InventoryService.UnitTests/InventoryService.UnitTests.csproj" Id="874ba93e-9573-4d2d-a602-67715455d696" />
   <Project Path="Services/Notification/NotificationService.API/NotificationService.API.csproj" Id="cc305e1a-98ec-415d-84e9-962689ef7493" />
   <Project Path="Services/Notification/NotificationService.Application/NotificationService.Application.csproj" Id="4b2840eb-12ec-446c-a0d2-9fa5d3edb41a" />
   <Project Path="Services/Notification/NotificationService.Domain/NotificationService.Domain.csproj" Id="b4208d80-6041-45ea-9904-9a765d9fa8e0" />
   <Project Path="Services/Notification/NotificationService.Infrastructure/NotificationService.Infrastructure.csproj" Id="97079a77-def0-47f5-b2ea-d74950349b89" />
+  <Project Path="Services/Notification/NotificationService.UnitTests/NotificationService.UnitTests.csproj" Id="e5d7c26d-3d58-4773-becf-5304a9745de2" />
   <Project Path="Services/Order/OrderService.API/OrderService.API.csproj" />
   <Project Path="Services/Order/OrderService.Application/OrderService.Application.csproj" />
   <Project Path="Services/Order/OrderService.Domain/OrderService.Domain.csproj" />
   <Project Path="Services/Order/OrderService.Infrastructure/OrderService.Infrastructure.csproj" />
+  <Project Path="Services/Order/OrderService.UnitTests/OrderService.UnitTests.csproj" Id="fb3aea70-1fe9-4cc2-9614-b7ad49058b92" />
   <Project Path="Services/Payment/PaymentService.API/PaymentService.API.csproj" Id="7fb217af-a81a-495a-a289-071bbf4a8d34" />
   <Project Path="Services/Payment/PaymentService.Application/PaymentService.Application.csproj" Id="cce48ebe-1496-45db-bab0-698f25736061" />
   <Project Path="Services/Payment/PaymentService.Domain/PaymentService.Domain.csproj" Id="d951c4a5-5f2a-4c6f-9981-b1c3a4436e90" />
   <Project Path="Services/Payment/PaymentService.Infrastructure/PaymentService.Infrastructure.csproj" Id="53cb8ac9-605b-4905-ba01-c1bc9a63a0b2" />
+  <Project Path="Services/Payment/PaymentService.InfrastructureTests/PaymentService.InfrastructureTests.csproj" Id="7c8a92b0-30c9-43ed-8f06-dacdf099a53e" />
+  <Project Path="Services/Payment/PaymentService.UnitTests/PaymentService.UnitTests.csproj" Id="9c55397e-51ed-4263-a4cc-1b19a22b6604" />
   <Project Path="Services/Product/ProductService.API/ProductService.API.csproj" Id="fab2b014-d562-44f5-ac75-0da5775868a5" />
   <Project Path="Services/Product/ProductService.Application/ProductService.Application.csproj" Id="62792c6d-952e-4796-9932-755decb367f5" />
   <Project Path="Services/Product/ProductService.Domain/ProductService.Domain.csproj" Id="142624a5-7494-4b28-89ab-69f9c7de52c6" />
   <Project Path="Services/Product/ProductService.Infrastructure/ProductService.Infrastructure.csproj" Id="46fad3a1-ba11-44ed-bb2c-5eca69ade545" />
+  <Project Path="Services/Product/ProductService.UnitTests/ProductService.UnitTests.csproj" />
 </Solution>

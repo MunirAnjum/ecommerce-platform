@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import '../assets/main.css'
 import {
   RefreshCw,
   Search,
@@ -168,9 +169,9 @@ onMounted(loadOrders)
 <template>
   <div class="space-y-6">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="dashboard-header">
       <div>
-        <h2 class="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">
+        <h2 class="dashboard-title sm:text-3xl">
           Order Fulfillment Management
         </h2>
         <p class="mt-1 text-xs text-stone-500">
@@ -180,7 +181,7 @@ onMounted(loadOrders)
 
       <button
         type="button"
-        class="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 shadow-2xs hover:bg-stone-50 transition"
+        class="btn-base border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 shadow-2xs hover:bg-stone-50 transition"
         :disabled="isLoading"
         @click="loadOrders"
       >
@@ -192,7 +193,7 @@ onMounted(loadOrders)
     <!-- Notifications -->
     <div
       v-if="errorMessage"
-      class="flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs font-bold text-rose-800"
+      class="error-message"
     >
       <AlertCircle class="h-4 w-4 shrink-0" />
       <span>{{ errorMessage }}</span>
@@ -200,17 +201,17 @@ onMounted(loadOrders)
 
     <div
       v-if="successMessage"
-      class="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-bold text-emerald-800"
+      class="success-message"
     >
       <CheckCircle2 class="h-4 w-4 shrink-0" />
       <span>{{ successMessage }}</span>
     </div>
 
     <!-- Filter and Search Bar -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl border border-stone-200 bg-white p-4 shadow-xs">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 surface-card p-4 shadow-xs">
       <!-- Search Input -->
       <div class="relative w-full sm:max-w-xs">
-        <Search class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+        <Search class="search-icon" />
         <input
           v-model="searchQuery"
           type="text"
@@ -238,7 +239,7 @@ onMounted(loadOrders)
     </div>
 
     <!-- Loading State -->
-    <div v-if="isLoading" class="rounded-3xl border border-stone-200 bg-white p-12 text-center text-stone-500">
+    <div v-if="isLoading" class="surface-card p-12 text-center text-stone-500">
       <span class="h-6 w-6 inline-block animate-spin rounded-full border-2 border-stone-600 border-t-transparent" />
       <p class="mt-3 text-sm font-medium">Fetching orders from Order Service...</p>
     </div>
@@ -246,7 +247,7 @@ onMounted(loadOrders)
     <!-- Empty Orders -->
     <div
       v-else-if="filteredOrders.length === 0"
-      class="rounded-3xl border border-stone-200 bg-white p-12 text-center text-stone-500 shadow-xs"
+      class="surface-card p-12 text-center text-stone-500 shadow-xs"
     >
       <p class="text-sm">No orders match the current search or status filter.</p>
     </div>
@@ -256,10 +257,10 @@ onMounted(loadOrders)
       <div
         v-for="order in filteredOrders"
         :key="order.id"
-        class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs transition hover:border-stone-300"
+        class="surface-card p-6 shadow-xs transition hover:border-stone-300"
       >
         <!-- Top summary row -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="dashboard-header">
           <div class="min-w-0">
             <div class="flex items-center gap-3">
               <span class="font-mono text-sm font-bold text-stone-900 break-all">
@@ -288,7 +289,7 @@ onMounted(loadOrders)
             <div
               v-for="item in order.items"
               :key="item.id"
-              class="flex items-center justify-between py-2"
+              class="flex-between py-2"
             >
               <div>
                 <span class="font-bold text-stone-900">{{ item.productName }}</span>
@@ -372,7 +373,7 @@ onMounted(loadOrders)
         <div class="flex justify-end gap-3">
           <button
             type="button"
-            class="rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+            class="btn-modal-cancel"
             @click="cancelStatusPrompt"
           >
             Cancel

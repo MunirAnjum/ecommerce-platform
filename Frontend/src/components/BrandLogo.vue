@@ -50,7 +50,7 @@ const subtitleSizeClass = computed(() => {
 </script>
 
 <template>
-  <div class="inline-flex items-center gap-3 select-none">
+  <div class="flex-center select-none">
     <!-- Emblem SVG Symbol: Karakoram Peaks + Apricot & Nut Motif -->
     <div
       class="relative shrink-0 rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-105"

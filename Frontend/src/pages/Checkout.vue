@@ -159,7 +159,7 @@ async function PlaceOrder() {
 <template>
   <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
     <div class="mb-8">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Final Step</span>
+      <span class="page-banner-label">Final Step</span>
       <h1 class="mt-1 font-serif text-3xl font-extrabold text-stone-900 sm:text-4xl">
         Checkout & Payment
       </h1>
@@ -171,7 +171,7 @@ async function PlaceOrder() {
     <!-- Loading State -->
     <div
       v-if="isLoading"
-      class="rounded-3xl border border-stone-200 bg-white p-12 text-center text-stone-500"
+      class="surface-card p-12 text-center text-stone-500"
     >
       <span class="h-6 w-6 inline-block animate-spin rounded-full border-2 border-stone-600 border-t-transparent" />
       <p class="mt-3 text-sm font-medium">Preparing your order summary...</p>
@@ -202,7 +202,7 @@ async function PlaceOrder() {
       <div class="mt-8 flex flex-wrap justify-center gap-4">
         <router-link
           to="/my-orders"
-          class="inline-flex items-center gap-2 rounded-2xl bg-stone-900 px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-emerald-950 transition"
+          class="btn-base bg-stone-900 px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-emerald-950 transition"
         >
           <Package class="h-4 w-4" />
           <span>View My Orders</span>
@@ -210,7 +210,7 @@ async function PlaceOrder() {
 
         <router-link
           to="/products"
-          class="inline-flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-6 py-3.5 text-sm font-semibold text-stone-700 hover:bg-stone-50 transition"
+          class="btn-base border border-stone-200 bg-white px-6 py-3.5 text-sm font-semibold text-stone-700 hover:bg-stone-50 transition"
         >
           <span>Continue Shopping</span>
         </router-link>
@@ -252,13 +252,13 @@ async function PlaceOrder() {
     <!-- Empty Cart Screen -->
     <div
       v-else-if="cartStore.items.length === 0"
-      class="rounded-3xl border border-stone-200 bg-white p-12 text-center shadow-xs"
+      class="surface-card p-12 text-center shadow-xs"
     >
       <h2 class="font-serif text-xl font-bold text-stone-900">Your cart is empty</h2>
       <p class="mt-2 text-sm text-stone-500">Add products before proceeding to checkout.</p>
       <router-link
         to="/products"
-        class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-stone-900 px-6 py-3 text-sm font-bold text-white hover:bg-stone-800"
+        class="mt-6 btn-base bg-stone-900 px-6 py-3 text-sm font-bold text-white hover:bg-stone-800"
       >
         <span>Browse Products</span>
       </router-link>
@@ -272,7 +272,7 @@ async function PlaceOrder() {
       <!-- Payment Options & Actions (7 cols) -->
       <div class="lg:col-span-7 space-y-6">
         <!-- Payment Methods Card -->
-        <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
+        <div class="surface-card p-6 shadow-xs">
           <h2 class="font-serif text-xl font-bold text-stone-900">
             Select Payment Method
           </h2>
@@ -371,7 +371,7 @@ async function PlaceOrder() {
 
       <!-- Order Summary Card (5 cols) -->
       <div class="lg:col-span-5">
-        <div class="sticky top-24 rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
+        <div class="sticky top-24 surface-card p-6 shadow-xs">
           <h2 class="font-serif text-lg font-bold text-stone-900 border-b border-stone-100 pb-4">
             Items in Your Order ({{ cartStore.totalItems }})
           </h2>
@@ -380,7 +380,7 @@ async function PlaceOrder() {
             <div
               v-for="item in cartStore.items"
               :key="item.productId"
-              class="flex items-center justify-between gap-3 py-3"
+              class="flex-between gap-3 py-3"
             >
               <div class="flex items-center gap-3 min-w-0">
                 <img

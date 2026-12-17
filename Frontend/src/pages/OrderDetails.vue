@@ -106,7 +106,7 @@ onMounted(loadOrder)
     <!-- Back button -->
     <button
       type="button"
-      class="mb-6 inline-flex items-center gap-2 text-xs font-bold text-stone-600 hover:text-stone-900 transition"
+      class="mb-6 flex-center text-xs font-bold text-stone-600 hover:text-stone-900 transition"
       @click="router.push('/my-orders')"
     >
       <ArrowLeft class="h-4 w-4" />
@@ -114,7 +114,7 @@ onMounted(loadOrder)
     </button>
 
     <!-- Loading State -->
-    <div v-if="isLoading" class="rounded-3xl border border-stone-200 bg-white p-12 text-center text-stone-500">
+    <div v-if="isLoading" class="surface-card p-12 text-center text-stone-500">
       <span class="h-6 w-6 inline-block animate-spin rounded-full border-2 border-stone-600 border-t-transparent" />
       <p class="mt-3 text-sm font-medium">Loading order details...</p>
     </div>
@@ -122,13 +122,13 @@ onMounted(loadOrder)
     <!-- Error State -->
     <div
       v-else-if="errorMessage"
-      class="rounded-3xl border border-rose-200 bg-rose-50 p-8 text-center text-rose-800"
+      class="error-message"
     >
       <AlertCircle class="mx-auto h-10 w-10 text-rose-600" />
       <p class="mt-3 font-semibold">{{ errorMessage }}</p>
       <button
         type="button"
-        class="mt-4 rounded-xl bg-rose-800 px-5 py-2.5 text-xs font-bold text-white hover:bg-rose-900"
+        class="mt-4 rounded-xl btn-danger"
         @click="loadOrder"
       >
         Try Again
@@ -137,10 +137,10 @@ onMounted(loadOrder)
 
     <template v-else-if="order">
       <!-- Order Header Card -->
-      <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
+      <div class="surface-card p-6 shadow-xs sm:p-8">
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Order Summary</span>
+            <span class="page-banner-label">Order Summary</span>
             <h1 class="mt-1 font-serif text-2xl font-extrabold text-stone-900 sm:text-3xl">
               Order Receipt
             </h1>
@@ -171,7 +171,7 @@ onMounted(loadOrder)
       </div>
 
       <!-- Live Order Tracking Stepper -->
-      <div class="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
+      <div class="mt-6 surface-card p-6 shadow-xs sm:p-8">
         <h2 class="font-serif text-xl font-bold text-stone-900">
           Delivery Status
         </h2>
@@ -230,7 +230,7 @@ onMounted(loadOrder)
       </div>
 
       <!-- Items Ordered Breakdown -->
-      <div class="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
+      <div class="mt-6 surface-card p-6 shadow-xs sm:p-8">
         <h2 class="font-serif text-xl font-bold text-stone-900 border-b border-stone-100 pb-4">
           Items in this Order ({{ order.items.length }})
         </h2>
@@ -239,7 +239,7 @@ onMounted(loadOrder)
           <div
             v-for="item in order.items"
             :key="item.id"
-            class="flex items-center justify-between gap-4 py-4"
+            class="flex-between gap-4 py-4"
           >
             <div>
               <p class="font-bold text-stone-900 text-sm sm:text-base">{{ item.productName }}</p>
@@ -275,7 +275,7 @@ onMounted(loadOrder)
 
         <router-link
           to="/products"
-          class="inline-flex items-center gap-2 rounded-2xl bg-stone-900 px-6 py-3 text-xs font-bold text-white hover:bg-stone-800 transition"
+          class="btn-base bg-stone-900 px-6 py-3 text-xs font-bold text-white hover:bg-stone-800 transition"
         >
           <span>Continue Shopping</span>
         </router-link>
@@ -295,7 +295,7 @@ onMounted(loadOrder)
           <div class="flex justify-end gap-3">
             <button
               type="button"
-              class="rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+              class="btn-modal-cancel"
               @click="showCancelModal = false"
             >
               Keep Order

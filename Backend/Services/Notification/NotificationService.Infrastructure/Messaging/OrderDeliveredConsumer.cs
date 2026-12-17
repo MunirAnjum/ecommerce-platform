@@ -6,6 +6,7 @@ using NotificationService.Application.Interfaces;
 using NotificationService.Infrastructure.Configuration;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
+using System.Text;
 using System.Text.Json;
 namespace NotificationService.Infrastructure.Messaging
 {

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import '../assets/main.css'
 import {
   Mail,
   Lock,
@@ -54,7 +55,7 @@ async function handleLogin() {
   <div class="flex min-h-[80vh] items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
     <div class="w-full max-w-md">
       <!-- Card Container -->
-      <div class="rounded-3xl border border-stone-200/90 bg-white p-8 shadow-xl shadow-stone-900/5 sm:p-10">
+      <div class="surface-card p-8 shadow-xl shadow-stone-900/5 sm:p-10">
         <!-- Logo & Title -->
         <div class="text-center">
           <router-link to="/" class="inline-flex items-center justify-center mb-2" aria-label="Karakoram Harvest Home">
@@ -76,11 +77,11 @@ async function handleLogin() {
         <form class="mt-8 space-y-4" @submit.prevent="handleLogin">
           <!-- Email Input -->
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+            <label class="form-label">
               Email Address
             </label>
             <div class="relative mt-1.5">
-              <Mail class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+              <Mail class="search-icon" />
               <input
                 v-model="email"
                 type="email"
@@ -94,11 +95,11 @@ async function handleLogin() {
 
           <!-- Password Input -->
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+            <label class="form-label">
               Password
             </label>
             <div class="relative mt-1.5">
-              <Lock class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+              <Lock class="search-icon" />
               <input
                 v-model="password"
                 :type="showPassword ? 'text' : 'password'"
@@ -122,7 +123,7 @@ async function handleLogin() {
           <!-- Error Alert -->
           <div
             v-if="errorMessage"
-            class="flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-3.5 text-xs font-bold text-rose-800"
+            class="error-message"
           >
             <AlertCircle class="h-4 w-4 shrink-0" />
             <span>{{ errorMessage }}</span>

@@ -157,7 +157,7 @@ onMounted(loadProduct)
 </script>
 
 <template>
-  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+  <div class="page-container py-8 sm:px-6 lg:px-8">
     <!-- Breadcrumb -->
     <nav class="mb-8 flex items-center gap-2 text-xs font-semibold text-stone-500">
       <router-link to="/" class="hover:text-stone-900 transition">Home</router-link>
@@ -188,7 +188,7 @@ onMounted(loadProduct)
       <p class="mt-2 text-sm text-rose-700">{{ errorMessage }}</p>
       <button
         type="button"
-        class="mt-6 inline-flex items-center gap-2 rounded-xl bg-rose-800 px-5 py-2.5 text-xs font-bold text-white hover:bg-rose-900"
+        class="mt-6 btn-danger"
         @click="loadProduct"
       >
         <RefreshCw class="h-4 w-4" />
@@ -218,11 +218,11 @@ onMounted(loadProduct)
 
         <!-- Product Purchase Information -->
         <div class="flex flex-col">
-          <span class="text-xs font-bold uppercase tracking-widest text-amber-800">
+          <span class="page-banner-label">
             Pristine Mountain Harvest
           </span>
 
-          <h1 class="mt-2 font-serif text-3xl font-extrabold text-stone-900 sm:text-4xl">
+          <h1 class="page-banner-title">
             {{ product.name }}
           </h1>
 
@@ -252,7 +252,7 @@ onMounted(loadProduct)
           <div class="mt-6">
             <div
               v-if="isStockLoading"
-              class="inline-flex items-center gap-2 rounded-xl bg-stone-100 px-3.5 py-2 text-xs font-medium text-stone-600"
+              class="btn-base bg-stone-100 px-3.5 py-2 text-xs font-medium text-stone-600"
             >
               <span class="h-3 w-3 animate-spin rounded-full border-2 border-stone-500 border-t-transparent" />
               Verifying real-time orchard inventory...
@@ -260,7 +260,7 @@ onMounted(loadProduct)
 
             <div
               v-else-if="availableQuantity === 0"
-              class="inline-flex items-center gap-2 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs font-bold text-rose-700"
+              class="btn-base bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs font-bold text-rose-700"
             >
               <AlertCircle class="h-4 w-4" />
               Currently Sold Out — Fresh batch arriving with next shipment
@@ -268,7 +268,7 @@ onMounted(loadProduct)
 
             <!-- <div
               v-else-if="availableQuantity !== null"
-              class="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold"
+              class="btn-base px-3.5 py-2 text-xs font-bold"
               :class="availableQuantity <= 5 ? 'bg-amber-50 border border-amber-200 text-amber-800' : 'bg-emerald-50 border border-emerald-200 text-emerald-800'"
             >
               <CheckCircle2 class="h-4 w-4" />
@@ -310,7 +310,7 @@ onMounted(loadProduct)
 
               <span class="text-xs font-bold uppercase text-stone-500">Quantity</span>
 
-              <div class="flex items-center rounded-2xl border border-stone-200 bg-white shadow-2xs">
+              <div class="flex items-center surface-card shadow-2xs">
                 <button
                   type="button"
                   class="p-2.5 text-stone-600 hover:text-stone-900 disabled:opacity-30 disabled:cursor-not-allowed"
@@ -395,8 +395,8 @@ onMounted(loadProduct)
 
       <!-- Related Products Section -->
       <section v-if="relatedProducts.length > 0" class="border-t border-stone-200 pt-16">
-        <div class="flex items-center justify-between">
-          <h2 class="font-serif text-2xl font-bold text-stone-900">
+        <div class="flex-between">
+          <h2 class="dashboard-title">
             More From Our Mountain Harvest
           </h2>
           <router-link to="/products" class="text-xs font-bold text-emerald-800 hover:underline">
@@ -404,7 +404,7 @@ onMounted(loadProduct)
           </router-link>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-8 responsive-grid grid-2-cols lg:grid-cols-3">
           <ProductCard
             v-for="rel in relatedProducts"
             :key="rel.id"

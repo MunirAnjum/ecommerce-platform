@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import '../assets/main.css'
 import {
   FolderTree,
   Plus,
@@ -237,7 +238,7 @@ onMounted(loadData)
     <!-- Page Header -->
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 class="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">
+        <h1 class="dashboard-title sm:text-3xl">
           Categories Management
         </h1>
         <p class="mt-1 text-sm text-stone-500">
@@ -248,7 +249,7 @@ onMounted(loadData)
       <div class="flex items-center gap-3">
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 shadow-2xs hover:bg-stone-50"
+          class="btn-base btn-secondary hover:bg-stone-50"
           :disabled="isLoading"
           @click="loadData"
         >
@@ -258,7 +259,7 @@ onMounted(loadData)
 
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-stone-950 shadow-md shadow-amber-900/10 transition hover:bg-amber-400 active:scale-95"
+          class="btn-base btn-primary"
           @click="openCreateModal"
         >
           <Plus class="h-4 w-4" />
@@ -294,39 +295,39 @@ onMounted(loadData)
 
     <!-- Quick Stats Metric Cards -->
     <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs">
+      <div class="surface-card p-4 shadow-2xs">
         <span class="text-xs font-medium text-stone-500">Total Categories</span>
         <div class="mt-2 flex items-baseline gap-2">
-          <span class="font-serif text-2xl font-bold text-stone-900">{{ categories.length }}</span>
+          <span class="dashboard-title">{{ categories.length }}</span>
         </div>
       </div>
 
-      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs">
+      <div class="surface-card p-4 shadow-2xs">
         <span class="text-xs font-medium text-stone-500">Mountain Dry Fruits</span>
         <div class="mt-2 flex items-baseline gap-2">
           <span class="font-serif text-2xl font-bold text-amber-700">{{ dryFruitsCount }}</span>
         </div>
       </div>
 
-      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs">
+      <div class="surface-card p-4 shadow-2xs">
         <span class="text-xs font-medium text-stone-500">Karakoram Nuts</span>
         <div class="mt-2 flex items-baseline gap-2">
           <span class="font-serif text-2xl font-bold text-emerald-800">{{ nutsCount }}</span>
         </div>
       </div>
 
-      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs">
+      <div class="surface-card p-4 shadow-2xs">
         <span class="text-xs font-medium text-stone-500">Associated Products</span>
         <div class="mt-2 flex items-baseline gap-2">
-          <span class="font-serif text-2xl font-bold text-stone-900">{{ products.length }}</span>
+          <span class="dashboard-title">{{ products.length }}</span>
         </div>
       </div>
     </div>
 
     <!-- Filter and Search Bar -->
-    <div class="flex items-center gap-4 rounded-2xl border border-stone-200 bg-white p-3 shadow-2xs">
+    <div class="flex items-center gap-4 surface-card p-3 shadow-2xs">
       <div class="relative flex-1">
-        <Search class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+        <Search class="search-icon" />
         <input
           v-model="searchQuery"
           type="text"
@@ -337,7 +338,7 @@ onMounted(loadData)
     </div>
 
     <!-- Categories Table -->
-    <div class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs">
+    <div class="overflow-hidden surface-card shadow-2xs">
       <div v-if="isLoading" class="p-8 text-center">
         <RefreshCw class="mx-auto h-6 w-6 animate-spin text-stone-400" />
         <p class="mt-2 text-xs text-stone-500">Loading categories from Product microservice...</p>
@@ -352,7 +353,7 @@ onMounted(loadData)
         <button
           v-if="!searchQuery"
           type="button"
-          class="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-stone-950 hover:bg-amber-400"
+          class="btn-base btn-primary"
           @click="openCreateModal"
         >
           <Plus class="h-4 w-4" />
@@ -382,7 +383,7 @@ onMounted(loadData)
               <!-- Category Name with visual avatar -->
               <td class="px-5 py-4">
                 <div class="flex items-center gap-3">
-                  <div class="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
+                  <div class="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-stone-200 bg-stone-100h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
                     <img
                       :src="getCategoryImageUrl(cat.name)"
                       :alt="cat.name"
@@ -399,7 +400,7 @@ onMounted(loadData)
               <!-- Classification -->
               <td class="px-5 py-4">
                 <span
-                  class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold"
+                  class="flex-center rounded-full px-2.5 py-1 text-[11px] font-semibold"
                   :class="[
                     isNutCategory(cat.name)
                       ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
@@ -421,7 +422,7 @@ onMounted(loadData)
               <!-- Associated Products count -->
               <td class="px-5 py-4 text-center">
                 <span
-                  class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold"
+                  class="flex-center rounded-full px-2.5 py-1 text-xs font-bold"
                   :class="[
                     (categoryProductCounts[cat.id] || 0) > 0
                       ? 'bg-stone-100 text-stone-900'
@@ -485,7 +486,7 @@ onMounted(loadData)
       <form class="space-y-4" @submit.prevent="handleSaveCategory">
         <!-- Category Name -->
         <div>
-          <div class="flex items-center justify-between">
+          <div class="flex-between">
             <label class="text-xs font-bold text-stone-800">
               Category Name <span class="text-rose-600">*</span>
             </label>
@@ -507,7 +508,7 @@ onMounted(loadData)
 
         <!-- Description -->
         <div>
-          <div class="flex items-center justify-between">
+          <div class="flex-between">
             <label class="text-xs font-bold text-stone-800">
               Description
             </label>
@@ -547,7 +548,7 @@ onMounted(loadData)
         <div class="mt-6 flex items-center justify-end gap-3 border-t border-stone-100 pt-4">
           <button
             type="button"
-            class="rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-50"
+            class="btn-modal-cancel"
             @click="isFormModalOpen = false"
           >
             Cancel
@@ -555,7 +556,7 @@ onMounted(loadData)
 
           <button
             type="submit"
-            class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2 text-xs font-bold text-stone-950 shadow-md shadow-amber-900/10 hover:bg-amber-400 disabled:opacity-50"
+            class="btn-base btn-primary"
             :disabled="isSubmitting"
           >
             <RefreshCw v-if="isSubmitting" class="h-3.5 w-3.5 animate-spin" />
@@ -611,7 +612,7 @@ onMounted(loadData)
         <div class="mt-6 flex items-center justify-end gap-3 border-t border-stone-100 pt-4">
           <button
             type="button"
-            class="rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-50"
+            class="btn-modal-cancel"
             @click="isDeleteModalOpen = false"
           >
             Cancel
@@ -620,7 +621,7 @@ onMounted(loadData)
           <button
             v-if="(categoryProductCounts[deletingCategory.id] || 0) === 0"
             type="button"
-            class="inline-flex items-center gap-2 rounded-xl bg-rose-700 px-4 py-2 text-xs font-bold text-white shadow-md shadow-rose-900/10 hover:bg-rose-800 disabled:opacity-50"
+            class="btn-base bg-rose-700 px-4 py-2 text-xs font-bold text-white shadow-md shadow-rose-900/10 hover:bg-rose-800 disabled:opacity-50"
             :disabled="isDeleting"
             @click="handleConfirmDelete"
           >

@@ -158,9 +158,9 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+  <div class="page-container py-8 sm:px-6 lg:px-8">
     <div class="mb-8">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Your Selection</span>
+      <span class="page-banner-label">Your Selection</span>
       <h1 class="mt-1 font-serif text-3xl font-extrabold text-stone-900 sm:text-4xl">
         Shopping Cart
       </h1>
@@ -172,18 +172,18 @@ onMounted(async () => {
     <!-- Empty Cart State -->
     <div
       v-if="cartStore.items.length === 0"
-      class="rounded-3xl border border-stone-200 bg-white p-12 text-center shadow-xs sm:p-16"
+      class="surface-card p-12 text-center shadow-xs sm:p-16"
     >
       <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-stone-100 text-stone-400">
         <ShoppingBag class="h-8 w-8" />
       </div>
-      <h2 class="mt-4 font-serif text-2xl font-bold text-stone-900">Your cart is currently empty</h2>
+      <h2 class="mt-4 dashboard-title">Your cart is currently empty</h2>
       <p class="mt-2 text-sm text-stone-500 max-w-md mx-auto">
         Discover naturally sun-dried apricots, almonds, walnuts, and mountain pine nuts from Gilgit-Baltistan.
       </p>
       <router-link
         to="/products"
-        class="mt-8 inline-flex items-center gap-2 rounded-2xl bg-stone-900 px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-950 transition"
+        class="mt-8 btn-base bg-stone-900 px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-950 transition"
       >
         <span>Explore Catalogue</span>
         <ArrowRight class="h-4 w-4" />
@@ -206,7 +206,7 @@ onMounted(async () => {
         <div
           v-for="item in cartStore.items"
           :key="`${item.productId}-${item.weightInGrams}`"
-          class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-3xl border border-stone-200 bg-white p-5 shadow-xs transition hover:border-stone-300"
+          class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 surface-card p-5 shadow-xs transition hover:border-stone-300"
         >
           <!-- Item info & Thumbnail -->
           <div class="flex items-center gap-4 min-w-0 flex-1">
@@ -267,7 +267,7 @@ onMounted(async () => {
           </div>
 
           <!-- Quantity Stepper & Price / Delete -->
-          <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto border-t sm:border-t-0 pt-3 sm:pt-0 border-stone-100">
+          <div class="flex-between sm:justify-end gap-6 w-full sm:w-auto border-t sm:border-t-0 pt-3 sm:pt-0 border-stone-100">
             <!-- Stepper -->
             <div class="flex items-center rounded-2xl border border-stone-200 bg-stone-50 p-1">
               <button
@@ -323,7 +323,7 @@ onMounted(async () => {
         <div class="pt-2 flex justify-end">
           <button
             type="button"
-            class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-stone-900"
+            class="flex-center text-xs font-bold text-stone-600 hover:text-stone-900"
             :disabled="isCheckingStock"
             @click="checkStock"
           >
@@ -335,7 +335,7 @@ onMounted(async () => {
 
       <!-- Order Summary Card (4 cols) -->
       <div class="lg:col-span-4">
-        <div class="sticky top-24 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+        <div class="sticky top-24 surface-card p-6 shadow-sm">
           <h2 class="font-serif text-xl font-bold text-stone-900">
             Order Summary
           </h2>

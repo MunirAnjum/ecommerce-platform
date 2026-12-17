@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Common Icon Styles */
+.page-container { @apply mx-auto max-w-7xl px-4; }
+
+.search-icon { @apply absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400; }
+
+.form-label { @apply block text-xs font-bold uppercase tracking-wider text-stone-700; }
+
+.foter-icon { @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl; }
+
+.foter-icon-amber {
+  @apply bg-amber-900/30 text-amber-400 border border-amber-700/30;
+}
+
+.foter-icon-emerlad {
+  @apply bg-emerald-900/30 text-emerald-400 border border-emerald-700/30;
+}
+
+.error-message {
+  @apply flex items-center gap-2 rounded-2xl border text-xs font-bold text-rose-800 border-rose-200 bg-rose-50 p-4;
+}
+
+.success-message {
+  @apply flex items-center gap-2 rounded-2xl text-xs font-bold border border-emerald-200 bg-emerald-50 p-4 text-emerald-800;
+}
+
+.page-banner-label { @apply text-xs font-bold uppercase tracking-widest text-amber-800;}
+
+.page-banner-title { @apply mt-2 font-serif text-3xl font-extrabold text-stone-900 sm:text-3xl; }
+
+/* Common Card / Surface */
+.surface-card {
+  @apply rounded-3xl border border-stone-200 bg-white;
+}
+
+/* Button Base */
+.btn-base {
+  @apply inline-flex items-center gap-2 rounded-xl;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  @apply inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 shadow-2xs transition;
+}
+
+/* Primary Button */
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-stone-950 shadow-md shadow-amber-900/10 transition hover:bg-amber-400 active:scale-95;
+}
+
+/* Danger Button */
+.btn-danger {
+  @apply inline-flex items-center gap-2 rounded-xl bg-rose-800 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-rose-900;
+}
+
+/* Responsive Grid Layouts */
+.responsive-grid {
+  @apply grid grid-cols-1 gap-6;
+}
+
+.grid-2-cols {
+  @apply grid grid-cols-1 gap-6 sm:grid-cols-2;
+}
+
+@utility grid-3-cols {
+  @apply grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.grid-4-cols {
+  @apply grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4;
+}
+
+.grid-4-cols-wide {
+  @apply grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+}
+
+.admin-dashboard-card {
+  @apply p-6 shadow-xs hover:border-amber-700/30 hover:shadow-md transition;
+}
+
+.admin-dashboard-icon {
+  @apply flex h-12 w-12 items-center justify-center rounded-2xl;
+}
+
+.admin-dashboard-arrow {
+  @apply h-5 w-5 text-stone-400 group-hover:text-stone-900 transition;
+}
+
+/* Flex Layout */
+.flex-between {
+  @apply flex items-center justify-between ;
+}
+
+.dashboard-header {
+  @apply flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between;
+}
+
+.dashboard-title {
+  @apply font-serif text-2xl font-bold text-stone-900;
+}
+
+.navbar-title {
+  @apply flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium hover:bg-stone-800;
+}
+
+.flex-center {
+  @apply inline-flex items-center gap-2;
+}
+
+.btn-modal-cancel {
+  @apply rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100;
+}

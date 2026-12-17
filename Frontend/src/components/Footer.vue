@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Mail, Phone, MapPin, ShieldCheck, Sun, Heart, CheckCircle2 } from 'lucide-vue-next'
+import { Mail, Phone, MapPin, ShieldCheck, Mountain, Sun, Heart, CheckCircle2 } from 'lucide-vue-next'
 import { brandConfig } from '../config/brand'
 import BrandLogo from './BrandLogo.vue'
 
@@ -23,10 +23,10 @@ function handleSubscribe(e: Event) {
   <footer class="border-t border-stone-200 bg-stone-900 text-stone-300">
     <!-- Value proposition trust bar -->
     <div class="border-b border-stone-800 bg-stone-950/60 py-8">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="page-container sm:px-6 lg:px-8">
+        <div class="grid-4-cols">
           <div class="flex items-center gap-4">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-900/30 text-amber-400 border border-amber-700/30">
+            <div class="foter-icon foter-icon-amber">
               <Sun class="h-6 w-6" />
             </div>
             <div>
@@ -36,7 +36,7 @@ function handleSubscribe(e: Event) {
           </div>
 
           <div class="flex items-center gap-4">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-900/30 text-emerald-400 border border-emerald-700/30">
+            <div class="foter-icon foter-icon-emerlad">
               <Mountain class="h-6 w-6" />
             </div>
             <div>
@@ -46,7 +46,7 @@ function handleSubscribe(e: Event) {
           </div>
 
           <div class="flex items-center gap-4">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-900/30 text-amber-400 border border-amber-700/30">
+            <div class="foter-icon foter-icon-amber">
               <ShieldCheck class="h-6 w-6" />
             </div>
             <div>
@@ -56,7 +56,7 @@ function handleSubscribe(e: Event) {
           </div>
 
           <div class="flex items-center gap-4">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-900/30 text-emerald-400 border border-emerald-700/30">
+            <div class="foter-icon foter-icon-emerlad">
               <Heart class="h-6 w-6" />
             </div>
             <div>
@@ -69,7 +69,7 @@ function handleSubscribe(e: Event) {
     </div>
 
     <!-- Main footer content -->
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="page-container py-16 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-5">
         <!-- Brand Summary -->
         <div class="lg:col-span-2">
@@ -124,10 +124,10 @@ function handleSubscribe(e: Event) {
               <span class="hover:text-white transition cursor-default">Skardu Organic Belt</span>
             </li>
             <li>
-              <span class="hover:text-white transition cursor-default">Shigar Valley Orchards</span>
+              <span class="hover:text-white transition cursor-default">Khaplu Heritage Terraces</span>
             </li>
             <li>
-              <span class="hover:text-white transition cursor-default">Khaplu Heritage Terraces</span>
+              <span class="hover:text-white transition cursor-default">Shigar Valley Orchards</span>
             </li>
             <li>
               <span class="hover:text-white transition cursor-default">Hunza High-Altitude Groves</span>
@@ -154,7 +154,7 @@ function handleSubscribe(e: Event) {
             </div>
             <button
               type="submit"
-              class="w-full rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold uppercase tracking-wider text-stone-950 transition hover:bg-amber-400"
+              class="w-full rounded-xl btn-primary uppercase"
             >
               Subscribe
             </button>

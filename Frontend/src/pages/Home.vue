@@ -17,7 +17,7 @@ import type { Product } from '../types/productType'
 import type { CategoryResponse } from '../types/categoryType'
 import { getCategoryImageUrl, isNutCategory } from '../utils/productImages'
 import ProductCard from '../components/ProductCard.vue'
-import Image from '../../public/images/dry_fruits.jpg'
+import Image from '/images/dry_fruits.jpg?url'
 //import Apricot from '../../public/images/Apricot.jpg'
 
 interface CategoryWithCount {
@@ -138,11 +138,11 @@ onMounted(loadData)
         <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/80 to-transparent"></div>
       </div>
 
-      <div class="relative z-10 mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
+      <div class="relative z-10 page-container py-24 sm:px-6 sm:py-32 lg:px-8">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-950/40 px-4 py-1.5 text-xs font-semibold text-amber-300 backdrop-blur-xs">
+          <div class="flex-center rounded-full border border-amber-400/30 bg-amber-950/40 px-4 py-1.5 text-xs font-semibold text-amber-300 backdrop-blur-xs">
             <Sparkles class="h-3.5 w-3.5 text-amber-400" />
-            <span>Direct from Skardu, Shigar & Hunza Valley</span>
+            <span>Direct from Skardu, Ghanche (Khaplu)</span>
           </div>
 
           <h1 class="mt-6 font-serif text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -156,7 +156,7 @@ onMounted(loadData)
           <div class="mt-10 flex flex-wrap items-center gap-4">
             <router-link
               to="/products"
-              class="inline-flex items-center gap-2 rounded-2xl bg-amber-500 px-7 py-3.5 text-base font-bold text-stone-950 shadow-lg shadow-amber-900/20 transition hover:bg-amber-400 active:scale-95"
+              class="btn-base bg-amber-500 px-7 py-3.5 text-base font-bold text-stone-950 shadow-lg shadow-amber-900/20 transition hover:bg-amber-400 active:scale-95"
             >
               <ShoppingBag class="h-5 w-5" />
               Shop The Harvest
@@ -164,7 +164,7 @@ onMounted(loadData)
 
             <a
               href="#about-us"
-              class="inline-flex items-center gap-2 rounded-2xl border border-stone-600 bg-stone-800/80 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-xs transition hover:bg-stone-700"
+              class="btn-base border border-stone-600 bg-stone-800/80 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-xs transition hover:bg-stone-700"
             >
               <span>Our Heritage</span>
               <ArrowRight class="h-4 w-4" />
@@ -175,10 +175,10 @@ onMounted(loadData)
     </section>
 
     <!-- Value Proposition Pillars -->
-    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-16 relative z-20">
+    <section class="page-container sm:px-6 lg:px-8 -mt-8 sm:-mt-16 relative z-20">
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div class="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-lg shadow-stone-900/5">
-          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+          <div class="admin-dashboard-icon bg-amber-50 text-amber-700">
             <Sun class="h-6 w-6" />
           </div>
           <h3 class="mt-4 font-bold text-stone-900">100% Sun-Dried</h3>
@@ -188,7 +188,7 @@ onMounted(loadData)
         </div>
 
         <div class="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-lg shadow-stone-900/5">
-          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
+          <div class="admin-dashboard-icon bg-emerald-50 text-emerald-800">
             <Mountain class="h-6 w-6" />
           </div>
           <h3 class="mt-4 font-bold text-stone-900">Glacial Terroir</h3>
@@ -198,7 +198,7 @@ onMounted(loadData)
         </div>
 
         <div class="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-lg shadow-stone-900/5">
-          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+          <div class="admin-dashboard-icon bg-amber-50 text-amber-700">
             <ShieldCheck class="h-6 w-6" />
           </div>
           <h3 class="mt-4 font-bold text-stone-900">Zero Preservatives</h3>
@@ -208,7 +208,7 @@ onMounted(loadData)
         </div>
 
         <div class="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-lg shadow-stone-900/5">
-          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
+          <div class="admin-dashboard-icon bg-emerald-50 text-emerald-800">
             <HeartHandshake class="h-6 w-6" />
           </div>
           <h3 class="mt-4 font-bold text-stone-900">Direct From Farmers</h3>
@@ -222,7 +222,7 @@ onMounted(loadData)
     <!-- SHOP BY CATEGORY SECTION -->
     <section
       id="shop-by-category"
-      class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+      class="page-container sm:px-6 lg:px-8"
     >
       <!-- Section Header -->
       <div
@@ -230,13 +230,13 @@ onMounted(loadData)
       >
         <div>
           <span
-            class="text-xs font-bold uppercase tracking-widest text-amber-800"
+            class="page-banner-label"
           >
             Curated Baltistan Terroir
           </span>
 
           <h2
-            class="mt-2 font-serif text-3xl font-extrabold text-stone-900 sm:text-4xl"
+            class="page-banner-title"
           >
             Shop by Category
           </h2>
@@ -263,7 +263,7 @@ onMounted(loadData)
         <div
           v-for="i in 4"
           :key="i"
-          class="animate-pulse overflow-hidden rounded-2xl border border-stone-200 bg-white p-3"
+          class="animate-pulse overflow-hidden surface-card p-3"
         >
           <div class="aspect-[4/3] rounded-xl bg-stone-200"></div>
           <div class="mt-3 h-5 w-2/3 rounded bg-stone-200"></div>
@@ -306,7 +306,7 @@ onMounted(loadData)
           </div>
 
           <!-- Category Details -->
-          <div class="flex items-center justify-between gap-2 p-3 sm:p-4">
+          <div class="flex-between gap-2 p-3 sm:p-4">
             <span class="text-xs text-stone-600 sm:text-sm">
               {{ cat.productCount }}
               {{ cat.productCount === 1 ? 'product' : 'products' }}
@@ -322,7 +322,7 @@ onMounted(loadData)
       <!-- Empty State -->
       <div
         v-else
-        class="mt-6 rounded-2xl border border-stone-200 bg-white p-8 text-center"
+        class="mt-6 surface-card p-8 text-center"
       >
         <Package class="mx-auto h-8 w-8 text-stone-400" />
 
@@ -338,18 +338,18 @@ onMounted(loadData)
 
 
     <!-- Featured Products from API -->
-    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section class="page-container sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Fresh Stock</span>
-          <h2 class="mt-2 font-serif text-3xl font-extrabold text-stone-900 sm:text-4xl">
+          <span class="page-banner-label">Fresh Stock</span>
+          <h2 class="page-banner-title">
             Featured Mountain Dry Fruits
           </h2>
         </div>
 
         <router-link
           to="/products"
-          class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-900 hover:text-emerald-700 transition"
+          class="flex-center text-sm font-bold text-emerald-900 hover:text-emerald-700 transition"
         >
           <span>Explore All Items</span>
           <ArrowRight class="h-4 w-4" />
@@ -357,8 +357,8 @@ onMounted(loadData)
       </div>
 
       <!-- Loading skeleton -->
-      <div v-if="isLoading" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <div v-for="i in 3" :key="i" class="animate-pulse rounded-2xl border border-stone-200 bg-white p-5">
+      <div v-if="isLoading" class="mt-8 grid-3-cols">
+        <div v-for="i in 3" :key="i" class="animate-pulse surface-card p-5">
           <div class="aspect-4/3 rounded-xl bg-stone-200" />
           <div class="mt-4 h-5 w-2/3 rounded-md bg-stone-200" />
           <div class="mt-2 h-4 w-full rounded-md bg-stone-200" />
@@ -384,7 +384,7 @@ onMounted(loadData)
       <!-- Products Grid -->
       <div
         v-else-if="products.length > 0"
-        class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        class="mt-8 grid-3-cols"
       >
         <ProductCard
           v-for="product in products.slice(0, 6)"
@@ -395,7 +395,7 @@ onMounted(loadData)
 
       <div
         v-else
-        class="mt-8 rounded-2xl border border-stone-200 bg-white p-12 text-center"
+        class="mt-8 surface-card p-12 text-center"
       >
         <p class="text-stone-600">No products currently available in the catalogue.</p>
       </div>
@@ -403,10 +403,10 @@ onMounted(loadData)
 
     <!-- Heritage & Brand Story Section (Supports both #about-us and #heritage) -->
     <section id="about-us" class="relative overflow-hidden bg-stone-900 py-20 text-white scroll-mt-20">
-      <div id="heritage" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div id="heritage" class="page-container sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Centuries of Tradition</span>
+            <span class="page-banner-label">Centuries of Tradition</span>
             <h2 class="mt-3 font-serif text-3xl font-extrabold sm:text-4xl">
               Grown Where Earth Touches The Heavens
             </h2>
@@ -443,11 +443,11 @@ onMounted(loadData)
     </section>
 
     <!-- Packaging & Purity Commitment -->
-    <section id="why-baltistan" class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+    <section id="why-baltistan" class="page-container pb-12 sm:px-6 lg:px-8">
       <div class="rounded-3xl border border-stone-200/90 bg-stone-50 p-8 sm:p-12 shadow-sm">
         <div class="max-w-3xl mx-auto text-center">
-          <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Our Quality Promise</span>
-          <h2 class="mt-2 font-serif text-3xl font-extrabold text-stone-900">
+          <span class="page-banner-label">Our Quality Promise</span>
+          <h2 class="page-banner-title">
             Airtight Barrier Pouches. Uncompromised Freshness.
           </h2>
           <p class="mt-4 text-stone-600 leading-relaxed">

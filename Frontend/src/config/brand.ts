@@ -19,7 +19,7 @@ export const brandConfig: BrandConfig = {
   name: import.meta.env.VITE_BRAND_NAME || 'Karakoram Harvest',
   tagline: import.meta.env.VITE_BRAND_TAGLINE || 'Organic Dry Fruit and Nuts',
   origin: 'Skardu & Hunza Valley, Gilgit-Baltistan, Pakistan',
-  announcement: import.meta.env.VITE_ANNOUNCEMENT || '🏔️ Karakoram Harvest: Direct from Skardu & Hunza Valley • Free nationwide shipping over PKR 4,000',
+  announcement: import.meta.env.VITE_ANNOUNCEMENT || '🏔️ Karakoram Harvest: Direct from Skardu & Ghanche Valley • Free nationwide shipping over PKR 4,000',
   contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'salam@karakoramharvest.pk',
   contactPhone: import.meta.env.VITE_CONTACT_PHONE || '+92 5815 450123',
   currency: 'PKR',

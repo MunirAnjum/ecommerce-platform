@@ -55,7 +55,7 @@ async function handleAddToCart(e: Event) {
 
 <template>
   <div
-    class="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-amber-700/30 hover:shadow-xl hover:shadow-stone-900/5"
+    class="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-amber-700/30 hover:shadow-xl hover:shadow-stone-900/5"
   >
     <!-- Image container -->
     <div class="relative aspect-4/3 w-full overflow-hidden bg-stone-100">
@@ -116,7 +116,7 @@ async function handleAddToCart(e: Event) {
       </p>
 
       <!-- Price & Actions footer -->
-      <div class="mt-4 flex items-center justify-between border-t border-stone-100 pt-3">
+      <div class="mt-4 flex-between border-t border-stone-100 pt-3">
         <div>
           <span class="block text-xs font-medium text-stone-400 uppercase tracking-wider">Per Pack</span>
           <span class="text-lg font-extrabold text-stone-900">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import '../assets/main.css'
 import {
   Search,
   SlidersHorizontal,
@@ -152,12 +153,12 @@ onMounted(loadProducts)
 </script>
 
 <template>
-  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+  <div class="page-container py-8 sm:px-6 lg:px-8">
     <!-- Header banner -->
     <div class="mb-8 rounded-3xl bg-stone-900 px-6 py-10 text-white shadow-md sm:px-12">
       <div class="max-w-2xl">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Authentic Harvest</span>
-        <h1 class="mt-2 font-serif text-3xl font-extrabold sm:text-4xl">
+        <span class="page-banner-label">Authentic Harvest</span>
+        <h1 class="page-banner-title">
           Baltistan Dry Fruits Catalogue
         </h1>
         <p class="mt-3 text-sm text-stone-300 leading-relaxed sm:text-base">
@@ -171,12 +172,12 @@ onMounted(loadProducts)
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <!-- Search bar -->
         <div class="relative flex-1 max-w-md">
-          <Search class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+          <Search class="search-icon" />
           <input
             v-model="searchQuery"
             type="text"
             placeholder="Search almonds, apricots, walnuts..."
-            class="w-full rounded-2xl border border-stone-200 bg-white pl-10 pr-10 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-700 focus:outline-none focus:ring-1 focus:ring-amber-700"
+            class="w-full surface-card pl-10 pr-10 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-700 focus:outline-none focus:ring-1 focus:ring-amber-700"
           />
           <button
             v-if="searchQuery"
@@ -191,7 +192,7 @@ onMounted(loadProducts)
         <!-- Controls: Sort & Stock toggle -->
         <div class="flex flex-wrap items-center gap-3">
           <!-- In stock toggle -->
-          <label class="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 cursor-pointer shadow-2xs hover:bg-stone-50">
+          <label class="flex items-center gap-2 surface-card px-3.5 py-2 text-xs font-semibold text-stone-700 cursor-pointer shadow-2xs hover:bg-stone-50">
             <input
               v-model="inStockOnly"
               type="checkbox"
@@ -205,7 +206,7 @@ onMounted(loadProducts)
             <SlidersHorizontal class="h-4 w-4 text-stone-500" />
             <select
               v-model="sortBy"
-              class="rounded-2xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 shadow-2xs focus:border-amber-700 focus:outline-none"
+              class="rounded-2xl btn-secondary focus:border-amber-700 focus:outline-none"
             >
               <option value="featured">Featured Harvest</option>
               <option value="price-asc">Price: Low to High</option>
@@ -236,7 +237,7 @@ onMounted(loadProducts)
     </div>
 
     <!-- Active filter stats -->
-    <div class="mb-6 flex items-center justify-between text-xs text-stone-500">
+    <div class="mb-6 flex-between text-xs text-stone-500">
       <span>
         Showing <strong class="text-stone-800">{{ filteredProducts.length }}</strong> products
       </span>
@@ -253,12 +254,12 @@ onMounted(loadProducts)
     <!-- Loading Skeletons -->
     <div
       v-if="isLoading"
-      class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      class="responsive-grid sm:grid-cols-2 lg:grid-cols-3"
     >
       <div
         v-for="i in 6"
         :key="i"
-        class="animate-pulse rounded-2xl border border-stone-200 bg-white p-5"
+        class="animate-pulse surface-card p-5"
       >
         <div class="aspect-4/3 rounded-xl bg-stone-200" />
         <div class="mt-4 h-5 w-2/3 rounded-md bg-stone-200" />
@@ -275,7 +276,7 @@ onMounted(loadProducts)
       <p class="font-semibold">{{ errorMessage }}</p>
       <button
         type="button"
-        class="mt-4 inline-flex items-center gap-2 rounded-xl bg-rose-800 px-5 py-2.5 text-xs font-bold text-white hover:bg-rose-900"
+        class="mt-4 btn-danger"
         @click="loadProducts"
       >
         <RefreshCw class="h-4 w-4" />
@@ -286,7 +287,7 @@ onMounted(loadProducts)
     <!-- Empty Search Results State -->
     <div
       v-else-if="filteredProducts.length === 0"
-      class="rounded-3xl border border-stone-200 bg-white px-6 py-16 text-center shadow-xs"
+      class="surface-card px-6 py-16 text-center shadow-xs"
     >
       <ShoppingBag class="mx-auto h-12 w-12 text-stone-300" />
       <h3 class="mt-4 font-serif text-xl font-bold text-stone-900">No matching dry fruits found</h3>
@@ -305,7 +306,7 @@ onMounted(loadProducts)
     <!-- Products Grid -->
     <div
       v-else
-      class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      class="grid-4-cols"
     >
       <ProductCard
         v-for="product in filteredProducts"

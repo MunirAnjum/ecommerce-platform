@@ -91,9 +91,9 @@ onMounted(loadDashboardData)
 <template>
   <div class="space-y-8">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="dashboard-header">
       <div>
-        <h2 class="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">
+        <h2 class="dashboard-title sm:text-3xl">
           Store Operations Dashboard
         </h2>
         <p class="mt-1 text-xs text-stone-500">
@@ -103,7 +103,7 @@ onMounted(loadDashboardData)
 
       <button
         type="button"
-        class="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 shadow-2xs hover:bg-stone-50 transition"
+        class="btn-secondary"
         :disabled="isLoading"
         @click="loadDashboardData"
       >
@@ -115,17 +115,17 @@ onMounted(loadDashboardData)
     <!-- Error Banner -->
     <div
       v-if="errorMessage"
-      class="flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs font-bold text-rose-800"
+      class="error-message"
     >
       <AlertCircle class="h-4 w-4" />
       <span>{{ errorMessage }}</span>
     </div>
 
     <!-- KPI Metric Cards (Computed strictly from real API data) -->
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid-4-cols">
       <!-- Total Revenue -->
-      <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
-        <div class="flex items-center justify-between">
+      <div class="surface-card p-6 shadow-xs">
+        <div class="flex-between">
           <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Total Net Revenue</span>
           <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
             <TrendingUp class="h-5 w-5" />
@@ -140,8 +140,8 @@ onMounted(loadDashboardData)
       </div>
 
       <!-- Pending Orders -->
-      <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
-        <div class="flex items-center justify-between">
+      <div class="surface-card p-6 shadow-xs">
+        <div class="flex-between">
           <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Pending Orders</span>
           <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-800">
             <Clock class="h-5 w-5" />
@@ -156,8 +156,8 @@ onMounted(loadDashboardData)
       </div>
 
       <!-- Total Orders -->
-      <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
-        <div class="flex items-center justify-between">
+      <div class="surface-card p-6 shadow-xs">
+        <div class="flex-between">
           <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Total Orders</span>
           <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-800">
             <ShoppingBag class="h-5 w-5" />
@@ -172,8 +172,8 @@ onMounted(loadDashboardData)
       </div>
 
       <!-- Catalogue Products -->
-      <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
-        <div class="flex items-center justify-between">
+      <div class="surface-card p-6 shadow-xs">
+        <div class="flex-between">
           <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Active Catalogue</span>
           <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-800">
             <Package class="h-5 w-5" />
@@ -189,13 +189,13 @@ onMounted(loadDashboardData)
     </div>
 
     <!-- Quick Navigation Shortcuts -->
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid-4-cols">
       <router-link
         to="/admin/orders"
-        class="group flex items-center justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-xs hover:border-amber-700/30 hover:shadow-md transition"
+        class="group flex-between surface-card admin-dashboard-card"
       >
         <div class="flex items-center gap-4">
-          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-800">
+          <div class="admin-dashboard-icon bg-amber-50 text-amber-800">
             <ShoppingBag class="h-6 w-6" />
           </div>
           <div>
@@ -203,15 +203,15 @@ onMounted(loadDashboardData)
             <p class="text-xs text-stone-500">Update statuses</p>
           </div>
         </div>
-        <ArrowRight class="h-5 w-5 text-stone-400 group-hover:text-stone-900 transition" />
+        <ArrowRight class="admin-dashboard-arrow" />
       </router-link>
 
       <router-link
         to="/admin/products"
-        class="group flex items-center justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-xs hover:border-amber-700/30 hover:shadow-md transition"
+        class="group flex-between surface-card admin-dashboard-card"
       >
         <div class="flex items-center gap-4">
-          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800">
+          <div class="admin-dashboard-icon bg-emerald-50 text-emerald-800">
             <Package class="h-6 w-6" />
           </div>
           <div>
@@ -219,15 +219,15 @@ onMounted(loadDashboardData)
             <p class="text-xs text-stone-500">Catalogue & photos</p>
           </div>
         </div>
-        <ArrowRight class="h-5 w-5 text-stone-400 group-hover:text-stone-900 transition" />
+        <ArrowRight class="admin-dashboard-arrow" />
       </router-link>
 
       <router-link
         to="/admin/categories"
-        class="group flex items-center justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-xs hover:border-amber-700/30 hover:shadow-md transition"
+        class="group flex-between surface-card admin-dashboard-card"
       >
         <div class="flex items-center gap-4">
-          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-900">
+          <div class="admin-dashboard-icon bg-amber-100 text-amber-900">
             <FolderTree class="h-6 w-6" />
           </div>
           <div>
@@ -235,15 +235,15 @@ onMounted(loadDashboardData)
             <p class="text-xs text-stone-500">Dry fruits & nuts</p>
           </div>
         </div>
-        <ArrowRight class="h-5 w-5 text-stone-400 group-hover:text-stone-900 transition" />
+        <ArrowRight class="admin-dashboard-arrow" />
       </router-link>
 
       <router-link
         to="/admin/inventory"
-        class="group flex items-center justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-xs hover:border-amber-700/30 hover:shadow-md transition"
+        class="group flex-between surface-card admin-dashboard-card"
       >
         <div class="flex items-center gap-4">
-          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-purple-800">
+          <div class="admin-dashboard-icon bg-purple-50 text-purple-800">
             <Layers class="h-6 w-6" />
           </div>
           <div>
@@ -251,13 +251,13 @@ onMounted(loadDashboardData)
             <p class="text-xs text-stone-500">Warehouse reserves</p>
           </div>
         </div>
-        <ArrowRight class="h-5 w-5 text-stone-400 group-hover:text-stone-900 transition" />
+        <ArrowRight class="admin-dashboard-arrow" />
       </router-link>
     </div>
 
     <!-- Recent Orders Table -->
-    <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
-      <div class="flex items-center justify-between border-b border-stone-100 pb-5">
+    <div class="surface-card p-6 shadow-xs sm:p-8">
+      <div class="flex-between border-b border-stone-100 pb-5">
         <div>
           <h3 class="font-serif text-lg font-bold text-stone-900">Recent Customer Orders</h3>
           <p class="text-xs text-stone-500">Latest customer purchases across Pakistan</p>

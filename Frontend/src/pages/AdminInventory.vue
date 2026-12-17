@@ -1,6 +1,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import '../assets/main.css'
 import {
   Layers,
   Plus,
@@ -274,9 +275,9 @@ onMounted(loadData)
 <template>
   <div class="space-y-6">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="dashboard-header">
       <div>
-        <h2 class="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">
+        <h2 class="dashboard-title sm:text-3xl">
           Inventory & Warehouse Management
         </h2>
         <p class="mt-1 text-xs text-stone-500">
@@ -287,7 +288,7 @@ onMounted(loadData)
       <div class="flex items-center gap-3">
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 shadow-2xs hover:bg-stone-50 transition"
+          class="btn-base btn-secondary hover:bg-stone-50 transition"
           :disabled="isLoading"
           @click="loadData"
         >
@@ -298,7 +299,7 @@ onMounted(loadData)
         <button
           v-if="uninitializedProducts.length > 0"
           type="button"
-          class="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-md hover:bg-emerald-950 transition"
+          class="btn-base bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-md hover:bg-emerald-950 transition"
           @click="openInitModal"
         >
           <Plus class="h-4 w-4" />
@@ -310,7 +311,7 @@ onMounted(loadData)
     <!-- Notifications -->
     <div
       v-if="errorMessage"
-      class="flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs font-bold text-rose-800"
+      class="error-message"
     >
       <AlertCircle class="h-4 w-4 shrink-0" />
       <span>{{ errorMessage }}</span>
@@ -318,16 +319,16 @@ onMounted(loadData)
 
     <div
       v-if="successMessage"
-      class="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-bold text-emerald-800"
+      class="success-message"
     >
       <CheckCircle2 class="h-4 w-4 shrink-0" />
       <span>{{ successMessage }}</span>
     </div>
 
     <!-- Search Toolbar -->
-    <div class="rounded-3xl border border-stone-200 bg-white p-4 shadow-xs">
+    <div class="surface-card p-4 shadow-xs">
       <div class="relative max-w-sm">
-        <Search class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+        <Search class="search-icon" />
         <input
           v-model="searchQuery"
           type="text"
@@ -338,7 +339,7 @@ onMounted(loadData)
     </div>
 
     <!-- Inventory Table -->
-    <div class="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs">
+    <div class="overflow-hidden surface-card shadow-xs">
       <div v-if="isLoading" class="p-12 text-center text-stone-500">
         <span class="h-6 w-6 inline-block animate-spin rounded-full border-2 border-stone-600 border-t-transparent" />
         <p class="mt-3 text-sm font-medium">Fetching real-time inventory from microservice...</p>
@@ -393,7 +394,7 @@ onMounted(loadData)
                 <button
                   v-if="row.hasInventoryRecord"
                   type="button"
-                  class="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-bold text-stone-800 hover:bg-stone-100 hover:border-stone-300 transition"
+                  class="flex-center rounded-xl border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-bold text-stone-800 hover:bg-stone-100 hover:border-stone-300 transition"
                   @click="openAddStockModal(row)"
                 >
                   <Plus class="h-3.5 w-3.5" />
@@ -402,7 +403,7 @@ onMounted(loadData)
                 <button
                   v-else
                   type="button"
-                  class="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-bold text-stone-950 hover:bg-amber-400 transition"
+                  class="flex-center rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-bold text-stone-950 hover:bg-amber-400 transition"
                   @click="selectedProductIdForInit = row.productId; isInitModalOpen = true;"
                 >
                   <span>Initialize</span>
@@ -426,7 +427,7 @@ onMounted(loadData)
         </p>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+          <label class="form-label">
             Weight to Add
           </label>
 
@@ -459,7 +460,7 @@ onMounted(loadData)
         <div class="flex justify-end gap-3">
           <button
             type="button"
-            class="rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+            class="btn-modal-cancel"
             @click="isAddStockModalOpen = false"
           >
             Cancel
@@ -484,7 +485,7 @@ onMounted(loadData)
     >
       <div class="space-y-4">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+          <label class="form-label">
             Select Harvest Product
           </label>
           <select
@@ -502,7 +503,7 @@ onMounted(loadData)
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+          <label class="form-label">
             Initial Warehouse Weight
           </label>
 
@@ -535,7 +536,7 @@ onMounted(loadData)
         <div class="flex justify-end gap-3">
           <button
             type="button"
-            class="rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+            class="btn-modal-cancel"
             @click="isInitModalOpen = false"
           >
             Cancel

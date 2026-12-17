@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import '../assets/main.css'
 import {
   Mail,
   Lock,
@@ -76,7 +77,7 @@ async function handleRegister() {
 <template>
   <div class="flex min-h-[85vh] items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
     <div class="w-full max-w-md">
-      <div class="rounded-3xl border border-stone-200/90 bg-white p-8 shadow-xl shadow-stone-900/5 sm:p-10">
+      <div class="surface-card p-8 shadow-xl shadow-stone-900/5 sm:p-10">
         <!-- Logo & Header -->
         <div class="text-center">
           <router-link to="/" class="inline-flex items-center justify-center mb-2" aria-label="Karakoram Harvest Home">
@@ -99,7 +100,7 @@ async function handleRegister() {
           <!-- Name fields -->
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+              <label class="form-label">
                 First Name
               </label>
               <div class="relative mt-1.5">
@@ -114,7 +115,7 @@ async function handleRegister() {
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+              <label class="form-label">
                 Last Name
               </label>
               <div class="relative mt-1.5">
@@ -131,11 +132,11 @@ async function handleRegister() {
 
           <!-- Email Input -->
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+            <label class="form-label">
               Email Address
             </label>
             <div class="relative mt-1.5">
-              <Mail class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+              <Mail class="search-icon" />
               <input
                 v-model="email"
                 type="email"
@@ -149,11 +150,11 @@ async function handleRegister() {
 
           <!-- Password Input -->
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+            <label class="form-label">
               Password
             </label>
             <div class="relative mt-1.5">
-              <Lock class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+              <Lock class="search-icon" />
               <input
                 v-model="password"
                 :type="showPassword ? 'text' : 'password'"
@@ -176,11 +177,11 @@ async function handleRegister() {
 
           <!-- Confirm Password Input -->
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+            <label class="form-label">
               Confirm Password
             </label>
             <div class="relative mt-1.5">
-              <Lock class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+              <Lock class="search-icon" />
               <input
                 v-model="confirmPassword"
                 :type="showPassword ? 'text' : 'password'"
@@ -195,7 +196,7 @@ async function handleRegister() {
           <!-- Error Alert -->
           <div
             v-if="errorMessage"
-            class="flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-3 text-xs font-bold text-rose-800"
+            class=" text-xs font-bold border-rose-200 bg-rose-50 p-3 text-rose-800"
           >
             <AlertCircle class="h-4 w-4 shrink-0" />
             <span>{{ errorMessage }}</span>
@@ -204,7 +205,7 @@ async function handleRegister() {
           <!-- Success Alert -->
           <div
             v-if="successMessage"
-            class="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-bold text-emerald-800"
+            class="success-message"
           >
             <CheckCircle2 class="h-4 w-4 shrink-0" />
             <span>{{ successMessage }}</span>

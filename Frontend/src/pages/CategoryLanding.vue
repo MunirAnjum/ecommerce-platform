@@ -132,7 +132,7 @@ onMounted(loadData)
 
 
 <template>
-  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+  <main class="page-container py-10 sm:px-6 sm:py-14 lg:px-8">
     <!-- Hero Banner -->
     <section
       class="relative mb-10 overflow-hidden rounded-3xl bg-stone-900 px-6 py-10 text-white shadow-lg sm:px-10 sm:py-14"
@@ -143,7 +143,7 @@ onMounted(loadData)
 
       <div class="relative max-w-3xl">
         <div
-          class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-950/40 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-300"
+          class="flex-center rounded-full border border-amber-400/30 bg-amber-950/40 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-300"
         >
           <component :is="pageIcon" class="h-4 w-4" />
           {{ pageEyebrow }}
@@ -165,7 +165,7 @@ onMounted(loadData)
 
         <router-link
           to="/products"
-          class="mt-6 inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-stone-950 transition hover:bg-amber-400"
+          class="mt-6 btn-base btn-primary"
         >
           Browse all products
           <ArrowRight class="h-4 w-4" />
@@ -178,11 +178,11 @@ onMounted(loadData)
       class="mb-6 flex flex-col gap-2 border-b border-stone-200 pb-5 sm:flex-row sm:items-end sm:justify-between"
     >
       <div>
-        <p class="text-xs font-bold uppercase tracking-widest text-amber-800">
+        <p class="page-banner-label">
           Choose a category
         </p>
 
-        <h2 class="mt-2 font-serif text-2xl font-extrabold text-stone-900 sm:text-3xl">
+        <h2 class="page-banner-title">
           {{
             props.categoryType === 'all'
               ? 'Explore All Categories'
@@ -202,12 +202,12 @@ onMounted(loadData)
     <!-- Loading State -->
     <div
       v-if="isLoading"
-      class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      class="grid-4-cols"
     >
       <div
         v-for="item in 4"
         :key="item"
-        class="animate-pulse overflow-hidden rounded-3xl border border-stone-200 bg-white p-4"
+        class="animate-pulse overflow-hidden surface-card p-4"
       >
         <div class="aspect-[4/3] rounded-2xl bg-stone-200"></div>
         <div class="mt-4 h-5 w-2/3 rounded bg-stone-200"></div>
@@ -234,7 +234,7 @@ onMounted(loadData)
     <!-- All Categories / Dry Fruits / Nuts -->
     <div
       v-else-if="visibleCategories.length"
-      class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      class="grid-4-cols"
     >
       <router-link
         v-for="cat in visibleCategories"
@@ -243,7 +243,7 @@ onMounted(loadData)
           path: '/products',
           query: { category: cat.name }
         }"
-        class="group flex flex-col overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-700/40 hover:shadow-xl"
+        class="group flex flex-col overflow-hidden surface-card shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-700/40 hover:shadow-xl"
       >
         <!-- Category Image -->
         <div class="relative aspect-[4/3] overflow-hidden bg-stone-100">
@@ -260,7 +260,7 @@ onMounted(loadData)
 
           <!-- Category Badge -->
           <span
-            class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold shadow-sm backdrop-blur-sm"
+            class="absolute left-3 top-3 flex-center rounded-full px-3 py-1 text-xs font-bold shadow-sm backdrop-blur-sm"
             :class="
               isNutCategory(cat.name)
                 ? 'bg-emerald-600/90 text-white'
@@ -306,7 +306,7 @@ onMounted(loadData)
           </p>
 
           <div
-            class="mt-4 flex items-center justify-between border-t border-stone-100 pt-3 text-xs font-bold text-emerald-900 transition-colors group-hover:text-amber-700"
+            class="mt-4 flex-between border-t border-stone-100 pt-3 text-xs font-bold text-emerald-900 transition-colors group-hover:text-amber-700"
           >
             <span>Explore {{ cat.name }}</span>
 
@@ -321,7 +321,7 @@ onMounted(loadData)
     <!-- Empty State -->
     <div
       v-else
-      class="rounded-3xl border border-stone-200 bg-white px-6 py-14 text-center"
+      class="surface-card px-6 py-14 text-center"
     >
       <Package class="mx-auto h-10 w-10 text-stone-300" />
 
@@ -335,7 +335,7 @@ onMounted(loadData)
 
       <router-link
         to="/products"
-        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
+        class="mt-5 btn-base bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
       >
         View all products
         <ArrowRight class="h-4 w-4" />

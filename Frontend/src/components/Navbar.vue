@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   ShoppingBag,
@@ -22,6 +22,7 @@ const cartStore = useCartStore()
 
 const isMobileMenuOpen = ref(false)
 const isUserMenuOpen = ref(false)
+const userMenuRef = ref<HTMLElement | null>(null)
 const showAnnouncement = ref(true)
 
 function logout() {
@@ -34,6 +35,23 @@ function logout() {
 function closeMobileMenu() {
   isMobileMenuOpen.value = false
 }
+
+const handleClickOutside = (event: MouseEvent) => {
+  if (
+    userMenuRef.value &&
+    !userMenuRef.value.contains(event.target as Node)
+  ) {
+    isUserMenuOpen.value = false
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
 </script>
 
 <template>
@@ -115,7 +133,7 @@ function closeMobileMenu() {
         <!-- Cart Button -->
         <router-link
           to="/cart"
-          class="relative flex h-10 items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 text-stone-800 shadow-2xs transition hover:border-amber-700/40 hover:bg-stone-50"
+          class="relative flex h-10 items-center gap-2 surface-card px-3 text-stone-800 shadow-2xs transition hover:border-amber-700/40 hover:bg-stone-50"
           aria-label="View shopping cart"
         >
           <ShoppingBag class="h-5 w-5 text-stone-700" />
@@ -129,10 +147,10 @@ function closeMobileMenu() {
         </router-link>
 
         <!-- Authenticated User Menu -->
-        <div v-if="authStore.isAuthenticated" class="relative">
+        <div v-if="authStore.isAuthenticated" ref="userMenuRef" class="relative">
           <button
             type="button"
-            class="flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-medium text-stone-800 shadow-2xs transition hover:bg-stone-50"
+            class="flex items-center gap-2 surface-card px-3 py-2 text-sm font-medium text-stone-800 shadow-2xs transition hover:bg-stone-50"
             @click="isUserMenuOpen = !isUserMenuOpen"
           >
             <div class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-900">
@@ -145,14 +163,14 @@ function closeMobileMenu() {
           <!-- Dropdown Popup -->
           <div
             v-if="isUserMenuOpen"
-            class="absolute right-0 mt-2 w-56 rounded-2xl border border-stone-200 bg-white p-2 shadow-xl z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+            class="absolute right-0 mt-1 w-56 surface-card p-2 shadow-xl z-50 animate-in fade-in slide-in-from-top-2 duration-150"
           >
             <div class="border-b border-stone-100 px-3 py-2">
               <p class="text-xs font-medium text-stone-400">Signed in as</p>
               <p class="truncate text-sm font-bold text-stone-900">{{ authStore.email }}</p>
               <span
                 v-if="authStore.isAdmin"
-                class="mt-1 inline-flex items-center gap-1 rounded-full bg-purple-100 px-2 py-0.5 text-2xs font-bold text-purple-900"
+                class="mt-1 flex-center rounded-full bg-purple-100 px-2 py-0.5 text-2xs font-bold text-purple-900"
               >
                 Administrator
               </span>
@@ -211,7 +229,7 @@ function closeMobileMenu() {
         <!-- Mobile Menu Toggle Button -->
         <button
           type="button"
-          class="flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 text-stone-700 md:hidden hover:bg-stone-100"
+          class="flex h-10 w-10 items-center justify-center rounded-3xl border border-stone-200 text-stone-700 md:hidden hover:bg-stone-100"
           aria-label="Toggle menu"
           @click="isMobileMenuOpen = !isMobileMenuOpen"
         >
@@ -229,7 +247,7 @@ function closeMobileMenu() {
       <nav class="flex flex-col gap-4 text-base font-semibold text-stone-800">
         <router-link
           to="/"
-          class="flex items-center justify-between py-2 border-b border-stone-200/60"
+          class="flex-between py-2 border-b border-stone-200/60"
           @click="closeMobileMenu"
         >
           <span>Home</span>
@@ -238,7 +256,7 @@ function closeMobileMenu() {
 
         <router-link
           to="/dry-fruits"
-          class="flex items-center justify-between py-2 border-b border-stone-200/60"
+          class="flex-between py-2 border-b border-stone-200/60"
           @click="closeMobileMenu"
         >
           <span>Dry Fruits</span>
@@ -247,7 +265,7 @@ function closeMobileMenu() {
 
         <router-link
           to="/nuts"
-          class="flex items-center justify-between py-2 border-b border-stone-200/60"
+          class="flex-between py-2 border-b border-stone-200/60"
           @click="closeMobileMenu"
         >
           <span>Nuts</span>
@@ -256,7 +274,7 @@ function closeMobileMenu() {
 
         <router-link
           to="/products"
-          class="flex items-center justify-between py-2 border-b border-stone-200/60"
+          class="flex-between py-2 border-b border-stone-200/60"
           @click="closeMobileMenu"
         >
           <span>All Products</span>
@@ -265,7 +283,7 @@ function closeMobileMenu() {
 
         <router-link
           to="/#about-us"
-          class="flex items-center justify-between py-2 border-b border-stone-200/60"
+          class="flex-between py-2 border-b border-stone-200/60"
           @click="closeMobileMenu"
         >
           <span>About Us</span>
@@ -275,7 +293,7 @@ function closeMobileMenu() {
         <router-link
           v-if="authStore.isAuthenticated"
           to="/my-orders"
-          class="flex items-center justify-between py-2 border-b border-stone-200/60 text-emerald-800"
+          class="flex-between py-2 border-b border-stone-200/60 text-emerald-800"
           @click="closeMobileMenu"
         >
           <span>My Orders</span>
@@ -285,7 +303,7 @@ function closeMobileMenu() {
         <router-link
           v-if="authStore.isAdmin"
           to="/admin"
-          class="flex items-center justify-between py-2 border-b border-stone-200/60 text-purple-700 font-bold"
+          class="flex-between py-2 border-b border-stone-200/60 text-purple-700 font-bold"
           @click="closeMobileMenu"
         >
           <span>Admin Portal</span>

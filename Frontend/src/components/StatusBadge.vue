@@ -52,7 +52,7 @@ const badgeConfig = computed(() => {
 
 <template>
   <span
-    class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide"
+    class="flex-center rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide"
     :class="badgeConfig.classes"
   >
     <span class="h-1.5 w-1.5 rounded-full bg-current opacity-75"></span>

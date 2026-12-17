@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import '../assets/main.css'
 import {
   Package,
   Plus,
@@ -302,9 +303,9 @@ onMounted(loadData)
 <template>
   <div class="space-y-6">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="dashboard-header">
       <div>
-        <h2 class="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">
+        <h2 class="dashboard-title sm:text-3xl">
           Product Catalogue Management
         </h2>
         <p class="mt-1 text-xs text-stone-500">
@@ -315,7 +316,7 @@ onMounted(loadData)
       <div class="flex items-center gap-3">
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 shadow-2xs hover:bg-stone-50 transition"
+          class="btn-base btn-secondary hover:bg-stone-50 transition"
           :disabled="isLoading"
           @click="loadData"
         >
@@ -325,7 +326,7 @@ onMounted(loadData)
 
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-stone-950 shadow-md shadow-amber-900/10 hover:bg-amber-400 active:scale-95 transition"
+          class="btn-base btn-primary"
           @click="openCreateModal"
         >
           <Plus class="h-4 w-4" />
@@ -337,7 +338,7 @@ onMounted(loadData)
     <!-- Notifications -->
     <div
       v-if="errorMessage"
-      class="flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs font-bold text-rose-800"
+      class="error-message"
     >
       <AlertCircle class="h-4 w-4 shrink-0" />
       <span>{{ errorMessage }}</span>
@@ -345,16 +346,16 @@ onMounted(loadData)
 
     <div
       v-if="successMessage"
-      class="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-bold text-emerald-800"
+      class="success-message"
     >
       <CheckCircle2 class="h-4 w-4 shrink-0" />
       <span>{{ successMessage }}</span>
     </div>
 
     <!-- Search Toolbar -->
-    <div class="rounded-3xl border border-stone-200 bg-white p-4 shadow-2xs">
+    <div class="surface-card p-4 shadow-2xs">
       <div class="relative max-w-sm">
-        <Search class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+        <Search class="search-icon" />
         <input
           v-model="searchQuery"
           type="text"
@@ -365,7 +366,7 @@ onMounted(loadData)
     </div>
 
     <!-- Products Table -->
-    <div class="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xs">
+    <div class="overflow-hidden surface-card shadow-2xs">
       <div v-if="isLoading" class="p-12 text-center text-stone-500">
         <span class="h-6 w-6 inline-block animate-spin rounded-full border-2 border-stone-600 border-t-transparent" />
         <p class="mt-3 text-sm font-medium">Loading products catalogue...</p>
@@ -435,7 +436,7 @@ onMounted(loadData)
 
               <!-- Actions -->
               <td class="px-6 py-4 text-right">
-                <div class="inline-flex items-center gap-2">
+                <div class="flex-center">
                   <button
                     type="button"
                     class="rounded-lg p-1.5 text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition"
@@ -469,7 +470,7 @@ onMounted(loadData)
       <form class="space-y-4" @submit.prevent="handleSaveProduct">
         <!-- Product Name -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+          <label class="form-label">
             Product Name <span class="text-rose-600">*</span>
           </label>
           <input
@@ -483,7 +484,7 @@ onMounted(loadData)
 
         <!-- Description -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+          <label class="form-label">
             Description
           </label>
           <textarea
@@ -497,7 +498,7 @@ onMounted(loadData)
         <!-- Price & Category Grid -->
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+            <label class="form-label">
               Price (PKR) <span class="text-rose-600">*</span>
             </label>
             <input
@@ -512,7 +513,7 @@ onMounted(loadData)
           </div>
 
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+            <label class="form-label">
               Category <span class="text-rose-600">*</span>
             </label>
             <select
@@ -536,7 +537,7 @@ onMounted(loadData)
 
         <!-- Cloudinary Product Image Upload / Assignment Component -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+          <label class="form-label">
             Product Photography (Cloudinary)
           </label>
 
@@ -627,7 +628,7 @@ onMounted(loadData)
         <div class="mt-6 flex justify-end gap-3 border-t border-stone-100 pt-4">
           <button
             type="button"
-            class="rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+            class="btn-modal-cancel"
             :disabled="isSubmitting"
             @click="isFormModalOpen = false"
           >
@@ -636,7 +637,7 @@ onMounted(loadData)
           <button
             type="submit"
             :disabled="isSubmitting"
-            class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2 text-xs font-bold text-stone-950 shadow-md shadow-amber-900/10 hover:bg-amber-400 disabled:opacity-50"
+            class="btn-base bg-amber-500 px-5 py-2 text-xs font-bold text-stone-950 shadow-md shadow-amber-900/10 hover:bg-amber-400 disabled:opacity-50"
           >
             <Loader2 v-if="isSubmitting" class="h-3.5 w-3.5 animate-spin" />
             <span>{{ isUploadingImage ? 'Uploading to Cloudinary...' : isSubmitting ? 'Saving...' : 'Save Product' }}</span>
@@ -664,7 +665,7 @@ onMounted(loadData)
         <div class="flex justify-end gap-3">
           <button
             type="button"
-            class="rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+            class="btn-modal-cancel"
             @click="isDeleteModalOpen = false"
           >
             Cancel

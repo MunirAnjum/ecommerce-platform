@@ -39,7 +39,7 @@ function handleLogout() {
         <router-link
           to="/admin"
           exact-active-class="bg-stone-800 text-amber-400 font-semibold"
-          class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white transition"
+          class="navbar-title"
         >
           <LayoutDashboard class="h-5 w-5 shrink-0" />
           Dashboard
@@ -48,7 +48,7 @@ function handleLogout() {
         <router-link
           to="/admin/products"
           active-class="bg-stone-800 text-amber-400 font-semibold"
-          class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white transition"
+          class="navbar-title"
         >
           <Package class="h-5 w-5 shrink-0" />
           Products
@@ -57,7 +57,7 @@ function handleLogout() {
         <router-link
           to="/admin/categories"
           active-class="bg-stone-800 text-amber-400 font-semibold"
-          class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white transition"
+          class="navbar-title"
         >
           <FolderTree class="h-5 w-5 shrink-0" />
           Categories
@@ -66,7 +66,7 @@ function handleLogout() {
         <router-link
           to="/admin/inventory"
           active-class="bg-stone-800 text-amber-400 font-semibold"
-          class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white transition"
+          class="navbar-title"
         >
           <Layers class="h-5 w-5 shrink-0" />
           Inventory
@@ -75,7 +75,7 @@ function handleLogout() {
         <router-link
           to="/admin/orders"
           active-class="bg-stone-800 text-amber-400 font-semibold"
-          class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white transition"
+          class="navbar-title"
         >
           <ShoppingBag class="h-5 w-5 shrink-0" />
           Orders
@@ -86,13 +86,13 @@ function handleLogout() {
       <div class="border-t border-stone-800 p-4">
         <router-link
           to="/"
-          class="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-stone-400 hover:bg-stone-800 hover:text-white transition"
+          class="flex-between rounded-xl px-3 py-2 text-xs font-semibold text-stone-400 hover:bg-stone-800 hover:text-white transition"
         >
           <span>Storefront View</span>
           <ExternalLink class="h-3.5 w-3.5" />
         </router-link>
 
-        <div class="mt-3 flex items-center justify-between border-t border-stone-800 pt-3">
+        <div class="mt-3 flex-between border-t border-stone-800 pt-3">
           <div class="truncate">
             <p class="truncate text-xs font-semibold text-white">{{ authStore.email }}</p>
             <p class="text-2xs text-amber-400">System Admin</p>
@@ -119,7 +119,7 @@ function handleLogout() {
         @click="isMobileSidebarOpen = false"
       />
       <div class="relative flex w-64 flex-col bg-stone-900 p-6 text-stone-300">
-        <div class="flex items-center justify-between pb-4 border-b border-stone-800">
+        <div class="flex-between pb-4 border-b border-stone-800">
           <BrandLogo size="sm" variant="dark" />
           <button
             type="button"
@@ -133,7 +133,7 @@ function handleLogout() {
         <nav class="mt-6 flex-1 space-y-2">
           <router-link
             to="/admin"
-            class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium hover:bg-stone-800"
+            class="navbar-title"
             @click="isMobileSidebarOpen = false"
           >
             <LayoutDashboard class="h-5 w-5" />
@@ -141,7 +141,7 @@ function handleLogout() {
           </router-link>
           <router-link
             to="/admin/products"
-            class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium hover:bg-stone-800"
+            class="navbar-title"
             @click="isMobileSidebarOpen = false"
           >
             <Package class="h-5 w-5" />
@@ -149,7 +149,7 @@ function handleLogout() {
           </router-link>
           <router-link
             to="/admin/categories"
-            class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium hover:bg-stone-800"
+            class="navbar-title"
             @click="isMobileSidebarOpen = false"
           >
             <FolderTree class="h-5 w-5" />
@@ -157,7 +157,7 @@ function handleLogout() {
           </router-link>
           <router-link
             to="/admin/inventory"
-            class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium hover:bg-stone-800"
+            class="navbar-title"
             @click="isMobileSidebarOpen = false"
           >
             <Layers class="h-5 w-5" />
@@ -165,7 +165,7 @@ function handleLogout() {
           </router-link>
           <router-link
             to="/admin/orders"
-            class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium hover:bg-stone-800"
+            class="navbar-title"
             @click="isMobileSidebarOpen = false"
           >
             <ShoppingBag class="h-5 w-5" />
@@ -176,7 +176,7 @@ function handleLogout() {
         <div class="border-t border-stone-800 pt-4">
           <router-link
             to="/"
-            class="flex items-center justify-between py-2 text-xs font-semibold text-stone-400"
+            class="flex-between py-2 text-xs font-semibold text-stone-400"
             @click="isMobileSidebarOpen = false"
           >
             <span>Back to Storefront</span>

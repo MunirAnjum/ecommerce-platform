@@ -61,7 +61,7 @@ onUnmounted(() => {
           class="relative w-full rounded-2xl bg-white p-6 shadow-2xl transition-all sm:p-8"
           :class="maxWidthClass"
         >
-          <div class="flex items-center justify-between border-b border-stone-100 pb-4">
+          <div class="flex-between border-b border-stone-100 pb-4">
             <h3 v-if="title" class="text-xl font-bold text-stone-900">
               {{ title }}
             </h3>

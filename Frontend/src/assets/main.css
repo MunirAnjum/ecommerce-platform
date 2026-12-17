@@ -111,3 +111,7 @@
 .btn-modal-cancel {
   @apply rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100;
 }
+
+.search-toolbar {
+  @apply w-full rounded-2xl border border-stone-200 bg-stone-50/50 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-700 focus:bg-white focus:outline-none;
+}

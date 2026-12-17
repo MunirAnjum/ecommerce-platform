@@ -109,7 +109,7 @@ async function handleRegister() {
                   type="text"
                   required
                   placeholder="Ali"
-                  class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-700"
+                  class="search-toolbar  px-3.5 py-2.5 focus:ring-1 focus:ring-amber-700"
                 />
               </div>
             </div>
@@ -124,7 +124,7 @@ async function handleRegister() {
                   type="text"
                   required
                   placeholder="Khan"
-                  class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-700"
+                  class="search-toolbar  px-3.5 py-2.5 focus:ring-1 focus:ring-amber-700"
                 />
               </div>
             </div>
@@ -143,7 +143,7 @@ async function handleRegister() {
                 required
                 autocomplete="email"
                 placeholder="name@example.com"
-                class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 pl-10 pr-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-700"
+                class="search-toolbar  pl-10 pr-4 py-2.5 focus:ring-1 focus:ring-amber-700"
               />
             </div>
           </div>
@@ -161,7 +161,7 @@ async function handleRegister() {
                 required
                 autocomplete="new-password"
                 placeholder="••••••••"
-                class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 pl-10 pr-11 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-700"
+                class="search-toolbar  pl-10 pr-11 py-2.5 focus:ring-1 focus:ring-amber-700"
               />
               <button
                 type="button"
@@ -188,7 +188,7 @@ async function handleRegister() {
                 required
                 autocomplete="new-password"
                 placeholder="••••••••"
-                class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 pl-10 pr-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-700"
+                class="search-toolbar  pl-10 pr-4 py-2.5 focus:ring-1 focus:ring-amber-700"
               />
             </div>
           </div>

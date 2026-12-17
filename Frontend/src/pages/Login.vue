@@ -88,7 +88,7 @@ async function handleLogin() {
                 required
                 autocomplete="email"
                 placeholder="name@example.com"
-                class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 pl-10 pr-4 py-3 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-700"
+                class="search-toolbar  pl-10 pr-4 py-3 focus:ring-1 focus:ring-amber-700"
               />
             </div>
           </div>
@@ -106,7 +106,7 @@ async function handleLogin() {
                 required
                 autocomplete="current-password"
                 placeholder="••••••••"
-                class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 pl-10 pr-11 py-3 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-700"
+                class="search-toolbar  pl-10 pr-11 py-3 focus:ring-1 focus:ring-amber-700"
               />
               <button
                 type="button"

@@ -360,7 +360,7 @@ onMounted(loadData)
           v-model="searchQuery"
           type="text"
           placeholder="Filter products by name or category..."
-          class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 pl-10 pr-4 py-2 text-xs text-stone-900 placeholder-stone-400 focus:border-amber-700 focus:bg-white focus:outline-none"
+          class="search-toolbar  pl-10 pr-4 py-2"
         />
       </div>
     </div>

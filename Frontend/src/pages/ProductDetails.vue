@@ -20,6 +20,7 @@ import { useAuthStore } from '../stores/auth'
 import { formatPrice } from '../utils/formatters'
 import { getProductImageUrl, DEFAULT_PRODUCT_FALLBACK } from '../utils/productImages'
 import ProductCard from '../components/ProductCard.vue'
+import ProductImageZoom from '../components/ProductImageZoom.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -38,6 +39,14 @@ const isAdding = ref(false)
 const quantity = ref(1)
 const selectedWeight = ref(250)
 const imgError = ref(false)
+
+const productImageUrl = computed(() => {
+  if(imgError.value) {
+    return DEFAULT_PRODUCT_FALLBACK
+  }
+
+  return getProductImageUrl(product.value)
+})
 
 const weightOptions = [
   { label: '250g', value: 250 },
@@ -201,11 +210,10 @@ onMounted(loadProduct)
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
         <!-- Product Visual Showcase -->
         <div class="relative overflow-hidden rounded-3xl border border-stone-200 bg-stone-100 shadow-md">
-          <img
-            :src="imgError ? DEFAULT_PRODUCT_FALLBACK : getProductImageUrl(product)"
+          <ProductImageZoom
+            :image-url="productImageUrl"
             :alt="product.name"
-            class="h-full w-full object-cover max-h-[790px]"
-            @error="imgError = true"
+            @image-error="imgError = true"
           />
 
           <!-- Category Badge overlay -->
@@ -395,8 +403,8 @@ onMounted(loadProduct)
 
       <!-- Related Products Section -->
       <section v-if="relatedProducts.length > 0" class="border-t border-stone-200 pt-16">
-        <div class="flex-between">
-          <h2 class="dashboard-title">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-2xl font-bold text-stone-900">
             More From Our Mountain Harvest
           </h2>
           <router-link to="/products" class="text-xs font-bold text-emerald-800 hover:underline">
